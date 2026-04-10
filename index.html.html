@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rastreamento Metabólico</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F7F5F0;
+  --surface: #FFFFFF;
+  --surface2: #F0EDE7;
+  --border: rgba(0,0,0,0.08);
+  --border-med: rgba(0,0,0,0.14);
+  --text: #1A1814;
+  --text-2: #6B6760;
+  --text-3: #9E9B97;
+  --teal: #1D7A6A;
+  --teal-bg: #E8F5F2;
+  --teal-text: #0F5247;
+  --amber: #B86E00;
+  --amber-bg: #FEF3E2;
+  --amber-text: #7A4800;
+  --red: #C0392B;
+  --red-bg: #FDECEA;
+  --red-text: #7D241B;
+  --blue: #1A5FA8;
+  --blue-bg: #EAF2FB;
+  --blue-text: #0E3D6E;
+  --radius: 10px;
+  --radius-lg: 16px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* Layout */
+.app { max-width: 760px; margin: 0 auto; padding: 0 16px 60px; }
+
+/* Header */
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 0 20px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 32px;
+}
+.site-logo {
+  font-family: 'DM Serif Display', serif;
+  font-size: 20px;
+  color: var(--text);
+  letter-spacing: -0.3px;
+}
+.site-logo span { color: var(--teal); }
+
+/* Nav tabs */
+.nav-tabs {
+  display: flex;
+  gap: 4px;
+  background: var(--surface2);
+  border-radius: 10px;
+  padding: 4px;
+}
+.nav-tab {
+  padding: 7px 18px;
+  border-radius: 7px;
+  border: none;
+  background: transparent;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-2);
+  cursor: pointer;
+  transition: all .2s;
+}
+.nav-tab.active {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+}
+
+/* Screens */
+.screen { display: none; }
+.screen.active { display: block; }
+
+/* Cards */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  margin-bottom: 16px;
+}
+
+/* Titles */
+h1 { font-family: 'DM Serif Display', serif; font-size: 26px; font-weight: 400; color: var(--text); letter-spacing: -0.5px; margin-bottom: 6px; }
+h2 { font-family: 'DM Serif Display', serif; font-size: 20px; font-weight: 400; color: var(--text); letter-spacing: -0.3px; margin-bottom: 4px; }
+h3 { font-size: 13px; font-weight: 500; color: var(--text-2); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 14px; }
+p.sub { font-size: 14px; color: var(--text-2); margin-bottom: 24px; }
+
+/* Form fields */
+.field { margin-bottom: 14px; }
+.field label { display: block; font-size: 12px; font-weight: 500; color: var(--text-2); text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 6px; }
+.field input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--border-med);
+  border-radius: var(--radius);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  color: var(--text);
+  background: var(--bg);
+  outline: none;
+  transition: border-color .15s;
+}
+.field input:focus { border-color: var(--teal); background: #fff; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+/* Buttons */
+.btn {
+  padding: 10px 20px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-med);
+  background: var(--surface);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+  cursor: pointer;
+  transition: all .15s;
+}
+.btn:hover { background: var(--surface2); }
+.btn-teal {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #fff;
+}
+.btn-teal:hover { background: var(--teal-text); border-color: var(--teal-text); }
+.btn-block { display: block; width: 100%; margin-top: 16px; text-align: center; }
+.btn-sm { padding: 6px 14px; font-size: 13px; }
+
+/* Error */
+.err-msg { font-size: 13px; color: var(--red); margin-top: 6px; display: none; }
+
+/* Scale legend */
+.scale-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding: 12px 16px;
+  background: var(--surface2);
+  border-radius: var(--radius);
+  font-size: 12px;
+  color: var(--text-2);
+  margin-bottom: 24px;
+}
+.scale-legend b { color: var(--text); font-weight: 500; }
+
+/* Progress */
+.progress-wrap { margin-bottom: 24px; }
+.progress-info { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-3); margin-bottom: 6px; }
+.progress-track { height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; }
+.progress-fill { height: 100%; background: var(--teal); border-radius: 2px; transition: width .3s ease; }
+
+/* Section blocks */
+.section-block {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 18px;
+  background: var(--surface2);
+  border-bottom: 1px solid var(--border);
+}
+.section-title { font-size: 13px; font-weight: 500; color: var(--text); }
+.section-pts { font-size: 12px; color: var(--text-3); }
+
+.q-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 18px;
+  border-bottom: 1px solid var(--border);
+}
+.q-row:last-child { border-bottom: none; }
+.q-text { font-size: 13px; color: var(--text); flex: 1; line-height: 1.4; }
+.score-btns { display: flex; gap: 4px; flex-shrink: 0; }
+
+.sbtn {
+  width: 32px;
+  height: 32px;
+  border-radius: 7px;
+  border: 1px solid var(--border-med);
+  background: var(--bg);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-2);
+  cursor: pointer;
+  transition: all .12s;
+}
+.sbtn:hover { background: var(--surface2); }
+.sbtn.s0 { background: #EAF5F0; border-color: #5CA88A; color: #0F5247; }
+.sbtn.s1 { background: #EAF2FB; border-color: #5B93CC; color: #0E3D6E; }
+.sbtn.s2 { background: #FEF3E2; border-color: #D49030; color: #7A4800; }
+.sbtn.s3 { background: #FEE8D6; border-color: #D4702A; color: #7D3210; }
+.sbtn.s4 { background: #FDECEA; border-color: #C85A4A; color: #7D241B; }
+
+/* Classification badge */
+.badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 20px;
+}
+.badge-ok { background: var(--teal-bg); color: var(--teal-text); }
+.badge-alert { background: var(--amber-bg); color: var(--amber-text); }
+.badge-mod { background: #FEEACC; color: #8A4A00; }
+.badge-high { background: var(--red-bg); color: var(--red-text); }
+
+/* Score display */
+.score-display { display: flex; align-items: baseline; gap: 8px; margin-bottom: 14px; }
+.score-num { font-family: 'DM Serif Display', serif; font-size: 48px; color: var(--text); line-height: 1; }
+.score-label { font-size: 14px; color: var(--text-2); }
+
+/* Systems grid */
+.sys-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px; margin-bottom: 20px; }
+.sys-card {
+  padding: 12px 14px;
+  background: var(--surface2);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+}
+.sys-name { font-size: 11px; color: var(--text-2); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
+.sys-score { font-size: 17px; font-weight: 500; color: var(--text); }
+.sys-score span { font-size: 11px; color: var(--text-3); font-weight: 400; }
+.sys-bar { height: 3px; background: var(--border); border-radius: 2px; margin-top: 6px; overflow: hidden; }
+.sys-bar-fill { height: 100%; border-radius: 2px; }
+
+/* Patient list */
+.patient-list { }
+.patient-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+.patient-item:last-child { border-bottom: none; }
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--teal-bg);
+  color: var(--teal-text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 500;
+  flex-shrink: 0;
+}
+.patient-info { flex: 1; min-width: 0; }
+.patient-name { font-size: 14px; font-weight: 500; color: var(--text); }
+.patient-meta { font-size: 12px; color: var(--text-3); margin-top: 1px; }
+.score-pill {
+  font-size: 13px;
+  font-weight: 500;
+  padding: 4px 12px;
+  border-radius: 20px;
+  flex-shrink: 0;
+}
+.empty-state { text-align: center; padding: 40px 16px; color: var(--text-3); font-size: 14px; }
+
+/* Back link */
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--text-2);
+  cursor: pointer;
+  margin-bottom: 20px;
+  border: none;
+  background: none;
+  font-family: 'DM Sans', sans-serif;
+  padding: 0;
+}
+.back-link:hover { color: var(--text); }
+
+/* Detail meta grid */
+.meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 16px; font-size: 13px; margin-bottom: 20px; }
+.meta-grid .mk { color: var(--text-2); }
+.meta-grid .mv { color: var(--text); font-weight: 500; }
+
+/* Divider */
+.divider { height: 1px; background: var(--border); margin: 20px 0; }
+
+/* Passcode screen */
+.passcode-wrap { max-width: 360px; margin: 0 auto; padding: 20px 0; }
+
+/* Responsive */
+@media (max-width: 520px) {
+  .row2 { grid-template-columns: 1fr; }
+  .card { padding: 20px; }
+  .score-num { font-size: 36px; }
+  h1 { font-size: 22px; }
+  .nav-tab { padding: 7px 12px; font-size: 12px; }
+}
+
+/* Animations */
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+.screen.active { animation: fadeIn .25s ease; }
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <header class="site-header">
+    <div class="site-logo">Rastreamento<span>.</span></div>
+    <nav class="nav-tabs">
+      <button class="nav-tab active" onclick="switchTab('paciente')">Para o paciente</button>
+      <button class="nav-tab" onclick="switchTab('profissional')">Profissional</button>
+    </nav>
+  </header>
+
+  <!-- TAB PACIENTE -->
+  <div id="tab-paciente">
+
+    <!-- Identificação -->
+    <div id="s-identificacao" class="screen active">
+      <div class="card">
+        <h1>Rastreamento metabólico</h1>
+        <p class="sub">Preencha seus dados antes de iniciar. O questionário leva cerca de 10 minutos.</p>
+        <div class="row2">
+          <div class="field"><label>Nome completo *</label><input type="text" id="p-nome" placeholder="Seu nome completo" autocomplete="name"></div>
+          <div class="field"><label>Data de nascimento</label><input type="date" id="p-nasc" autocomplete="bday"></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label>Telefone / WhatsApp</label><input type="tel" id="p-tel" placeholder="(11) 99999-9999" autocomplete="tel"></div>
+          <div class="field"><label>E-mail</label><input type="email" id="p-email" placeholder="seu@email.com" autocomplete="email"></div>
+        </div>
+        <div id="err-nome" class="err-msg">Por favor, informe seu nome completo.</div>
+        <button class="btn btn-teal btn-block" onclick="iniciarQuestionario()">Iniciar questionário →</button>
+      </div>
+    </div>
+
+    <!-- Questionário -->
+    <div id="s-questionario" class="screen">
+      <div class="card" style="margin-bottom:20px">
+        <h2 id="q-greeting">Olá!</h2>
+        <p class="sub" style="margin-bottom:16px">Avalie cada sintoma de acordo com frequência e intensidade nas últimas semanas.</p>
+        <div class="scale-legend">
+          <span><b>0</b> — Nunca ou quase nunca</span>
+          <span><b>1</b> — Ocasional, efeito leve</span>
+          <span><b>2</b> — Ocasional, efeito severo</span>
+          <span><b>3</b> — Frequente, efeito leve</span>
+          <span><b>4</b> — Frequente, efeito severo</span>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-info">
+            <span id="q-prog-label">0 de 65 respondidas</span>
+            <span id="q-prog-pct">0%</span>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="q-fill" style="width:0%"></div></div>
+        </div>
+      </div>
+      <div id="q-sections"></div>
+      <div id="q-footer" style="display:none;margin-top:8px">
+        <button class="btn btn-teal btn-block" onclick="submitQuestionario()">Ver meu resultado →</button>
+      </div>
+    </div>
+
+    <!-- Resultado paciente -->
+    <div id="s-resultado" class="screen">
+      <div class="card">
+        <h3>Resultado</h3>
+        <h2 id="r-nome" style="margin-bottom:6px">—</h2>
+        <p style="font-size:12px;color:var(--text-3);margin-bottom:20px" id="r-data">—</p>
+        <div class="score-display">
+          <span class="score-num" id="r-total">0</span>
+          <span class="score-label">pontos no total</span>
+        </div>
+        <div class="badge badge-ok" id="r-badge">—</div>
+        <div class="divider"></div>
+        <h3>Por sistema</h3>
+        <div class="sys-grid" id="r-sys"></div>
+        <div class="divider"></div>
+        <button class="btn btn-block" onclick="showPacienteScreen('s-identificacao')">Preencher novamente</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- TAB PROFISSIONAL -->
+  <div id="tab-profissional" style="display:none">
+
+    <!-- Acesso -->
+    <div id="s-acesso" class="screen active">
+      <div class="card">
+        <div class="passcode-wrap">
+          <h2 style="margin-bottom:6px">Área do profissional</h2>
+          <p class="sub">Digite o código de acesso para ver os resultados dos pacientes.</p>
+          <div class="field"><label>Código de acesso</label><input type="password" id="pro-senha" placeholder="••••••••" onkeydown="if(event.key==='Enter')verificarSenha()"></div>
+          <div id="err-senha" class="err-msg">Código incorreto. Tente novamente.</div>
+          <button class="btn btn-teal btn-block" onclick="verificarSenha()">Entrar →</button>
+          <p style="font-size:12px;color:var(--text-3);margin-top:12px;text-align:center">Código padrão: <b>nutri2024</b> — altere no código HTML</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lista de pacientes -->
+    <div id="s-lista" class="screen">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
+        <div>
+          <h2>Pacientes</h2>
+          <p id="pro-count" style="font-size:13px;color:var(--text-3)">—</p>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-sm" onclick="exportarCSV()">Exportar CSV</button>
+          <button class="btn btn-sm" onclick="loadLista()">Atualizar</button>
+        </div>
+      </div>
+      <div class="card" style="padding:4px 20px">
+        <div id="pro-lista"></div>
+      </div>
+    </div>
+
+    <!-- Detalhe paciente -->
+    <div id="s-detalhe" class="screen">
+      <button class="back-link" onclick="showProScreen('s-lista')">← Voltar à lista</button>
+      <div class="card" id="detalhe-card"></div>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+const PASSCODE = 'nutri2024';
+const STORAGE_KEY = 'qrm_resultados';
+
+const sections = [
+  {name:'Cabeça', items:['Dores de cabeça','Desmaios','Tonturas','Insônia']},
+  {name:'Olhos', items:['Olhos lacrimejantes ou coceira','Olhos inchados, vermelhos ou grudados','Bolsas sob os olhos','Visão turva ou em túnel']},
+  {name:'Ouvidos', items:['Coceira nos ouvidos','Dores de ouvido ou infecções','Zumbido','Surdez']},
+  {name:'Nariz', items:['Coriza','Congestão nasal ou sinusite','Espirros','Excesso de muco']},
+  {name:'Boca e garganta', items:['Tosse crônica','Engasgo com frequência','Rouquidão','Mau hálito','Aftas']},
+  {name:'Pele', items:['Acne','Urticária, erupções ou ressecamento','Queda de cabelo','Vermelhidão e calor','Suor excessivo']},
+  {name:'Coração', items:['Irregularidades nos batimentos','Batimento rápido ou forte','Dor no peito']},
+  {name:'Pulmões', items:['Congestão no peito','Asma ou bronquite','Dificuldade para respirar','Falta de ar']},
+  {name:'Aparelho digestivo', items:['Náusea e vômito','Diarreia','Constipação','Inchaço abdominal','Arrotos e gases','Azia','Dor estomacal']},
+  {name:'Articulações e músculos', items:['Dores nas articulações','Artrite','Rigidez','Fraqueza muscular','Dores pelo corpo']},
+  {name:'Peso', items:['Compulsão alimentar','Desejo excessivo por certos alimentos','Excesso de peso','Retenção de líquidos','Peso abaixo do ideal']},
+  {name:'Energia e atividade', items:['Cansaço, fadiga ou apatia','Hiperatividade','Inquietação']},
+  {name:'Mente', items:['Memória fraca','Confusão ou má compreensão','Dificuldade de concentração','Coordenação motora difícil','Indecisão','Gagueira','Dificuldade de aprendizado']},
+  {name:'Emoções', items:['Mudanças de humor','Ansiedade, medo ou nervosismo','Raiva ou irritabilidade','Depressão','Choro fácil']},
+  {name:'Outros', items:['Doenças frequentes','Urinas frequentes','Coceira ou corrimento genital','Problemas sexuais']}
+];
+
+const totalQ = sections.reduce((a,s) => a + s.items.length, 0);
+let scores = {};
+let currentPaciente = {};
+
+// ------- STORAGE -------
+function getRecords() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }
+  catch(e) { return []; }
+}
+function saveRecord(r) {
+  const list = getRecords();
+  list.unshift(r);
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+}
+
+// ------- TABS -------
+function switchTab(tab) {
+  document.querySelectorAll('.nav-tab').forEach((b,i) => b.classList.toggle('active', (i===0) === (tab==='paciente')));
+  document.getElementById('tab-paciente').style.display = tab === 'paciente' ? '' : 'none';
+  document.getElementById('tab-profissional').style.display = tab === 'profissional' ? '' : 'none';
+}
+
+function showPacienteScreen(id) {
+  document.querySelectorAll('#tab-paciente .screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+function showProScreen(id) {
+  document.querySelectorAll('#tab-profissional .screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+  if(id === 's-lista') loadLista();
+}
+
+// ------- CLASSIFICAÇÃO -------
+function classify(total) {
+  if (total < 20) return { label: 'Saudável — baixa probabilidade de hipersensibilidade', cls: 'badge-ok', color: '#27500A' };
+  if (total < 30) return { label: 'Atenção — monitorar sinais e sintomas', cls: 'badge-alert', color: '#7A4800' };
+  if (total < 40) return { label: 'Hipersensibilidade sugestiva (> 30 pts)', cls: 'badge-mod', color: '#8A4A00' };
+  if (total < 100) return { label: 'Hipersensibilidade confirmada (> 40 pts)', cls: 'badge-high', color: '#7D241B' };
+  return { label: 'Saúde comprometida — múltiplos sistemas afetados (> 100 pts)', cls: 'badge-high', color: '#7D241B' };
+}
+
+function barColor(pct) {
+  if (pct < 30) return '#1D7A6A';
+  if (pct < 60) return '#B86E00';
+  return '#C0392B';
+}
+
+// ------- PACIENTE -------
+function iniciarQuestionario() {
+  const nome = document.getElementById('p-nome').value.trim();
+  if (!nome) { document.getElementById('err-nome').style.display = 'block'; return; }
+  document.getElementById('err-nome').style.display = 'none';
+  currentPaciente = {
+    nome,
+    nascimento: document.getElementById('p-nasc').value,
+    telefone: document.getElementById('p-tel').value.trim(),
+    email: document.getElementById('p-email').value.trim(),
+    data: new Date().toISOString(),
+    id: Date.now() + '-' + Math.random().toString(36).slice(2,6)
+  };
+  scores = {};
+  sections.forEach((s,si) => s.items.forEach((_,qi) => { scores[`${si}-${qi}`] = null; }));
+  renderQuestionario();
+  showPacienteScreen('s-questionario');
+}
+
+function renderQuestionario() {
+  document.getElementById('q-greeting').textContent = 'Olá, ' + currentPaciente.nome.split(' ')[0] + '!';
+  document.getElementById('q-sections').innerHTML = sections.map((s,si) => `
+    <div class="section-block">
+      <div class="section-header">
+        <span class="section-title">${s.name}</span>
+        <span class="section-pts" id="spts-${si}">— pts</span>
+      </div>
+      ${s.items.map((item,qi) => `
+        <div class="q-row">
+          <span class="q-text">${item}</span>
+          <div class="score-btns" id="btns-${si}-${qi}">
+            ${[0,1,2,3,4].map(v => `<button class="sbtn" onclick="setScore(${si},${qi},${v})">${v}</button>`).join('')}
+          </div>
+        </div>`).join('')}
+    </div>`).join('');
+  updateProgress();
+}
+
+function setScore(si, qi, v) {
+  scores[`${si}-${qi}`] = v;
+  const btns = document.getElementById(`btns-${si}-${qi}`);
+  btns.querySelectorAll('.sbtn').forEach((b,i) => { b.className = 'sbtn' + (i === v ? ' s' + v : ''); });
+  const secTotal = sections[si].items.reduce((a,_,q2) => a + (scores[`${si}-${q2}`] ?? 0), 0);
+  document.getElementById(`spts-${si}`).textContent = secTotal + ' pts';
+  updateProgress();
+}
+
+function updateProgress() {
+  const answered = Object.values(scores).filter(v => v !== null).length;
+  const pct = Math.round(answered / totalQ * 100);
+  document.getElementById('q-fill').style.width = pct + '%';
+  document.getElementById('q-prog-label').textContent = answered + ' de ' + totalQ + ' respondidas';
+  document.getElementById('q-prog-pct').textContent = pct + '%';
+  document.getElementById('q-footer').style.display = answered === totalQ ? 'block' : 'none';
+}
+
+function calcSystems() {
+  return sections.map((s,si) => {
+    const max = s.items.length * 4;
+    const pts = s.items.reduce((a,_,qi) => a + (scores[`${si}-${qi}`] ?? 0), 0);
+    return { name: s.name, pts, max, pct: Math.round(pts / max * 100) };
+  });
+}
+
+function submitQuestionario() {
+  const total = Object.values(scores).reduce((a,b) => a + (b ?? 0), 0);
+  const systems = calcSystems();
+  const record = { ...currentPaciente, total, systems, scores: {...scores} };
+  saveRecord(record);
+  renderResultadoPaciente(record);
+  showPacienteScreen('s-resultado');
+}
+
+function renderResultadoPaciente(r) {
+  document.getElementById('r-nome').textContent = r.nome;
+  document.getElementById('r-data').textContent = 'Preenchido em ' + new Date(r.data).toLocaleDateString('pt-BR', {day:'2-digit',month:'long',year:'numeric'});
+  document.getElementById('r-total').textContent = r.total;
+  const cls = classify(r.total);
+  const badge = document.getElementById('r-badge');
+  badge.className = 'badge ' + cls.cls;
+  badge.textContent = cls.label;
+  document.getElementById('r-sys').innerHTML = r.systems.map(s => {
+    const fc = barColor(s.pct);
+    return `<div class="sys-card">
+      <div class="sys-name">${s.name}</div>
+      <div class="sys-score">${s.pts} <span>/ ${s.max}</span></div>
+      <div class="sys-bar"><div class="sys-bar-fill" style="width:${s.pct}%;background:${fc}"></div></div>
+    </div>`;
+  }).join('');
+}
+
+// ------- PROFISSIONAL -------
+function verificarSenha() {
+  const v = document.getElementById('pro-senha').value;
+  if (v === PASSCODE) {
+    document.getElementById('err-senha').style.display = 'none';
+    showProScreen('s-lista');
+  } else {
+    document.getElementById('err-senha').style.display = 'block';
+  }
+}
+
+function initials(nome) {
+  return nome.split(' ').filter(Boolean).map(w => w[0]).slice(0,2).join('').toUpperCase();
+}
+
+function loadLista() {
+  const records = getRecords();
+  document.getElementById('pro-count').textContent = records.length === 0
+    ? 'Nenhum resultado ainda'
+    : records.length + ' resultado' + (records.length > 1 ? 's' : '') + ' registrado' + (records.length > 1 ? 's' : '');
+
+  const lista = document.getElementById('pro-lista');
+  if (records.length === 0) {
+    lista.innerHTML = '<div class="empty-state">Nenhum paciente preencheu o questionário ainda.</div>';
+    return;
+  }
+
+  lista.innerHTML = records.map((r,idx) => {
+    const cls = classify(r.total);
+    const data = new Date(r.data).toLocaleDateString('pt-BR', {day:'2-digit',month:'short',year:'numeric'});
+    return `<div class="patient-item">
+      <div class="avatar">${initials(r.nome)}</div>
+      <div class="patient-info">
+        <div class="patient-name">${r.nome}</div>
+        <div class="patient-meta">${data}${r.email ? ' · ' + r.email : ''}${r.telefone ? ' · ' + r.telefone : ''}</div>
+      </div>
+      <span class="score-pill badge ${cls.cls}">${r.total} pts</span>
+      <button class="btn btn-sm" onclick="verDetalhe(${idx})">Ver →</button>
+    </div>`;
+  }).join('');
+}
+
+function verDetalhe(idx) {
+  const records = getRecords();
+  const r = records[idx];
+  const cls = classify(r.total);
+  const data = new Date(r.data).toLocaleDateString('pt-BR', {day:'2-digit',month:'long',year:'numeric'});
+
+  let metaHTML = `<div class="meta-grid">`;
+  if (r.nascimento) metaHTML += `<div><span class="mk">Nascimento</span></div><div><span class="mv">${r.nascimento}</span></div>`;
+  if (r.email) metaHTML += `<div><span class="mk">E-mail</span></div><div><span class="mv">${r.email}</span></div>`;
+  if (r.telefone) metaHTML += `<div><span class="mk">Telefone</span></div><div><span class="mv">${r.telefone}</span></div>`;
+  metaHTML += `<div><span class="mk">Data</span></div><div><span class="mv">${data}</span></div></div>`;
+
+  document.getElementById('detalhe-card').innerHTML = `
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px">
+      <div class="avatar" style="width:48px;height:48px;font-size:15px">${initials(r.nome)}</div>
+      <div>
+        <h2 style="margin-bottom:2px">${r.nome}</h2>
+        <p style="font-size:12px;color:var(--text-3)">${data}</p>
+      </div>
+    </div>
+    ${metaHTML}
+    <div class="divider"></div>
+    <div class="score-display">
+      <span class="score-num">${r.total}</span>
+      <span class="score-label">pontos no total</span>
+    </div>
+    <div class="badge ${cls.cls}">${cls.label}</div>
+    <div class="divider"></div>
+    <h3>Por sistema</h3>
+    <div class="sys-grid">${(r.systems||[]).map(s => {
+      const fc = barColor(s.pct);
+      return `<div class="sys-card">
+        <div class="sys-name">${s.name}</div>
+        <div class="sys-score">${s.pts} <span>/ ${s.max}</span></div>
+        <div class="sys-bar"><div class="sys-bar-fill" style="width:${s.pct}%;background:${fc}"></div></div>
+      </div>`;
+    }).join('')}</div>
+    <button class="btn" style="margin-top:8px" onclick="excluirRegistro('${r.id}')">Excluir registro</button>
+  `;
+  showProScreen('s-detalhe');
+}
+
+function excluirRegistro(id) {
+  if (!confirm('Excluir este registro permanentemente?')) return;
+  const records = getRecords().filter(r => r.id !== id);
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+  showProScreen('s-lista');
+}
+
+function exportarCSV() {
+  const records = getRecords();
+  if (records.length === 0) { alert('Nenhum resultado para exportar.'); return; }
+  const headers = ['Nome','Nascimento','Telefone','Email','Data','Total','Classificação',...sections.map(s=>s.name)];
+  const rows = records.map(r => {
+    const cls = classify(r.total);
+    const sysPts = (r.systems||[]).map(s=>s.pts);
+    return [r.nome, r.nascimento||'', r.telefone||'', r.email||'', new Date(r.data).toLocaleDateString('pt-BR'), r.total, '"'+cls.label+'"', ...sysPts].join(',');
+  });
+  const csv = [headers.join(','), ...rows].join('\n');
+  const blob = new Blob(['\uFEFF'+csv], {type:'text/csv;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'rastreamento-metabolico-' + new Date().toISOString().slice(0,10) + '.csv';
+  a.click();
+}
+</script>
+</body>
+</html>
