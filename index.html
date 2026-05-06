@@ -43,7 +43,6 @@ body {
   line-height: 1.6;
 }
 
-/* Layout */
 .app { max-width: 760px; margin: 0 auto; padding: 0 16px 60px; }
 
 /* Header */
@@ -62,34 +61,31 @@ body {
   letter-spacing: -0.3px;
 }
 .site-logo span { color: var(--teal); }
-
-/* Nav tabs */
-.nav-tabs {
+.header-user {
   display: flex;
-  gap: 4px;
-  background: var(--surface2);
-  border-radius: 10px;
-  padding: 4px;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--text-2);
 }
-.nav-tab {
-  padding: 7px 18px;
-  border-radius: 7px;
-  border: none;
-  background: transparent;
+.header-user strong { color: var(--text); }
+.btn-logout {
+  background: none;
+  border: 1px solid var(--border-med);
+  border-radius: 6px;
+  padding: 4px 12px;
   font-family: 'DM Sans', sans-serif;
   font-size: 13px;
-  font-weight: 500;
   color: var(--text-2);
   cursor: pointer;
-  transition: all .2s;
 }
-.nav-tab.active {
-  background: var(--surface);
-  color: var(--text);
-  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
-}
+.btn-logout:hover { background: var(--surface2); }
 
-/* Screens */
+/* Sections */
+.main-section { display: none; }
+.main-section.active { display: block; }
+
+/* Screens inside sections */
 .screen { display: none; }
 .screen.active { display: block; }
 
@@ -98,631 +94,1972 @@ body {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  padding: 28px;
-  margin-bottom: 16px;
+  padding: 28px 24px;
+  margin-bottom: 20px;
 }
-
-/* Titles */
-h1 { font-family: 'DM Serif Display', serif; font-size: 26px; font-weight: 400; color: var(--text); letter-spacing: -0.5px; margin-bottom: 6px; }
-h2 { font-family: 'DM Serif Display', serif; font-size: 20px; font-weight: 400; color: var(--text); letter-spacing: -0.3px; margin-bottom: 4px; }
-h3 { font-size: 13px; font-weight: 500; color: var(--text-2); text-transform: uppercase; letter-spacing: 0.8px; margin-bottom: 14px; }
-p.sub { font-size: 14px; color: var(--text-2); margin-bottom: 24px; }
-
-/* Form fields */
-.field { margin-bottom: 14px; }
-.field label { display: block; font-size: 12px; font-weight: 500; color: var(--text-2); text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 6px; }
-.field input {
-  width: 100%;
-  padding: 10px 14px;
-  border: 1px solid var(--border-med);
-  border-radius: var(--radius);
-  font-family: 'DM Sans', sans-serif;
-  font-size: 14px;
-  color: var(--text);
-  background: var(--bg);
-  outline: none;
-  transition: border-color .15s;
+.card-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 22px;
+  letter-spacing: -0.3px;
+  margin-bottom: 8px;
 }
-.field input:focus { border-color: var(--teal); background: #fff; }
-.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-
-/* Buttons */
-.btn {
-  padding: 10px 20px;
-  border-radius: var(--radius);
-  border: 1px solid var(--border-med);
-  background: var(--surface);
-  font-family: 'DM Sans', sans-serif;
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--text);
-  cursor: pointer;
-  transition: all .15s;
-}
-.btn:hover { background: var(--surface2); }
-.btn-teal {
-  background: var(--teal);
-  border-color: var(--teal);
-  color: #fff;
-}
-.btn-teal:hover { background: var(--teal-text); border-color: var(--teal-text); }
-.btn-block { display: block; width: 100%; margin-top: 16px; text-align: center; }
-.btn-sm { padding: 6px 14px; font-size: 13px; }
-
-/* Error */
-.err-msg { font-size: 13px; color: var(--red); margin-top: 6px; display: none; }
-
-/* Scale legend */
-.scale-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 16px;
-  padding: 12px 16px;
-  background: var(--surface2);
-  border-radius: var(--radius);
-  font-size: 12px;
+.card-sub {
   color: var(--text-2);
-  margin-bottom: 24px;
+  font-size: 14px;
+  margin-bottom: 20px;
 }
-.scale-legend b { color: var(--text); font-weight: 500; }
 
-/* Progress */
-.progress-wrap { margin-bottom: 24px; }
-.progress-info { display: flex; justify-content: space-between; font-size: 12px; color: var(--text-3); margin-bottom: 6px; }
-.progress-track { height: 4px; background: var(--border); border-radius: 2px; overflow: hidden; }
-.progress-fill { height: 100%; background: var(--teal); border-radius: 2px; transition: width .3s ease; }
-
-/* Section blocks */
-.section-block {
+/* Landing cards */
+.landing-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 24px;
+}
+@media (max-width: 500px) {
+  .landing-cards { grid-template-columns: 1fr; }
+}
+.landing-card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
-  overflow: hidden;
+  padding: 28px 22px;
+  cursor: pointer;
+  transition: transform .15s, box-shadow .15s;
+  text-align: center;
+}
+.landing-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 24px rgba(0,0,0,0.08);
+}
+.landing-card .lc-icon {
+  font-size: 36px;
   margin-bottom: 12px;
 }
-.section-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 12px 18px;
-  background: var(--surface2);
-  border-bottom: 1px solid var(--border);
+.landing-card .lc-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 18px;
+  margin-bottom: 6px;
 }
-.section-title { font-size: 13px; font-weight: 500; color: var(--text); }
-.section-pts { font-size: 12px; color: var(--text-3); }
-
-.q-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 18px;
-  border-bottom: 1px solid var(--border);
-}
-.q-row:last-child { border-bottom: none; }
-.q-text { font-size: 13px; color: var(--text); flex: 1; line-height: 1.4; }
-.score-btns { display: flex; gap: 4px; flex-shrink: 0; }
-
-.sbtn {
-  width: 32px;
-  height: 32px;
-  border-radius: 7px;
-  border: 1px solid var(--border-med);
-  background: var(--bg);
+.landing-card .lc-desc {
   font-size: 13px;
-  font-weight: 500;
   color: var(--text-2);
-  cursor: pointer;
-  transition: all .12s;
 }
-.sbtn:hover { background: var(--surface2); }
-.sbtn.s0 { background: #EAF5F0; border-color: #5CA88A; color: #0F5247; }
-.sbtn.s1 { background: #EAF2FB; border-color: #5B93CC; color: #0E3D6E; }
-.sbtn.s2 { background: #FEF3E2; border-color: #D49030; color: #7A4800; }
-.sbtn.s3 { background: #FEE8D6; border-color: #D4702A; color: #7D3210; }
-.sbtn.s4 { background: #FDECEA; border-color: #C85A4A; color: #7D241B; }
+.landing-card.teal-card { border-color: var(--teal); }
+.landing-card.teal-card .lc-title { color: var(--teal-text); }
 
-/* Classification badge */
-.badge {
-  display: inline-block;
-  padding: 6px 14px;
-  border-radius: 20px;
-  font-size: 13px;
-  font-weight: 500;
-  margin-bottom: 20px;
-}
-.badge-ok { background: var(--teal-bg); color: var(--teal-text); }
-.badge-alert { background: var(--amber-bg); color: var(--amber-text); }
-.badge-mod { background: #FEEACC; color: #8A4A00; }
-.badge-high { background: var(--red-bg); color: var(--red-text); }
-
-/* Score display */
-.score-display { display: flex; align-items: baseline; gap: 8px; margin-bottom: 14px; }
-.score-num { font-family: 'DM Serif Display', serif; font-size: 48px; color: var(--text); line-height: 1; }
-.score-label { font-size: 14px; color: var(--text-2); }
-
-/* Systems grid */
-.sys-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px; margin-bottom: 20px; }
-.sys-card {
-  padding: 12px 14px;
-  background: var(--surface2);
-  border-radius: var(--radius);
+/* Auth forms */
+.auth-box {
+  max-width: 420px;
+  margin: 0 auto;
+  background: var(--surface);
   border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 32px 28px;
 }
-.sys-name { font-size: 11px; color: var(--text-2); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px; }
-.sys-score { font-size: 17px; font-weight: 500; color: var(--text); }
-.sys-score span { font-size: 11px; color: var(--text-3); font-weight: 400; }
-.sys-bar { height: 3px; background: var(--border); border-radius: 2px; margin-top: 6px; overflow: hidden; }
-.sys-bar-fill { height: 100%; border-radius: 2px; }
+.auth-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 24px;
+  margin-bottom: 6px;
+}
+.auth-sub {
+  font-size: 14px;
+  color: var(--text-2);
+  margin-bottom: 24px;
+}
+.btn-link {
+  background: none;
+  border: none;
+  color: var(--teal);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+}
+.btn-link:hover { opacity: .8; }
 
-/* Patient list */
-.patient-list { }
-.patient-item {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 14px 0;
-  border-bottom: 1px solid var(--border);
+/* Steps dashboard */
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 28px;
 }
-.patient-item:last-child { border-bottom: none; }
-.avatar {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
+@media (max-width: 600px) {
+  .steps-grid { grid-template-columns: repeat(2, 1fr); }
+}
+.step-card {
+  border-radius: var(--radius);
+  padding: 16px 12px;
+  text-align: center;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+.step-card.done {
   background: var(--teal-bg);
-  color: var(--teal-text);
+  border-color: var(--teal);
+}
+.step-card.active {
+  background: var(--amber-bg);
+  border-color: var(--amber);
+}
+.step-card.locked {
+  opacity: .5;
+}
+.step-card .step-num {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-3);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: .4px;
+}
+.step-card.done .step-num { color: var(--teal-text); }
+.step-card.active .step-num { color: var(--amber-text); }
+.step-card .step-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+}
+.step-card .step-ico {
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+
+/* History */
+.hist-list { display: flex; flex-direction: column; gap: 10px; }
+.hist-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
   display: flex;
   align-items: center;
-  justify-content: center;
-  font-size: 13px;
-  font-weight: 500;
-  flex-shrink: 0;
+  justify-content: space-between;
+  font-size: 14px;
 }
-.patient-info { flex: 1; min-width: 0; }
-.patient-name { font-size: 14px; font-weight: 500; color: var(--text); }
-.patient-meta { font-size: 12px; color: var(--text-3); margin-top: 1px; }
-.score-pill {
+.hist-item .hist-label { font-weight: 500; }
+.hist-item .hist-date { color: var(--text-3); font-size: 12px; }
+.hist-item .hist-score {
   font-size: 13px;
   font-weight: 500;
-  padding: 4px 12px;
+  padding: 3px 10px;
   border-radius: 20px;
-  flex-shrink: 0;
 }
-.empty-state { text-align: center; padding: 40px 16px; color: var(--text-3); font-size: 14px; }
 
-/* Back link */
-.back-link {
+/* Buttons */
+.btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
+  padding: 11px 22px;
+  border-radius: var(--radius);
+  border: none;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity .15s, transform .1s;
+}
+.btn:active { transform: scale(.98); }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn-primary { background: var(--teal); color: #fff; }
+.btn-primary:hover:not(:disabled) { opacity: .88; }
+.btn-secondary {
+  background: var(--surface2);
+  color: var(--text);
+  border: 1px solid var(--border-med);
+}
+.btn-secondary:hover { background: #e5e2dc; }
+.btn-sm { padding: 7px 14px; font-size: 13px; }
+.btn-block { width: 100%; }
+
+/* Form elements */
+.form-group { margin-bottom: 18px; }
+.form-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-2);
+  margin-bottom: 6px;
+}
+.form-control {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border-med);
+  border-radius: var(--radius);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  background: var(--surface);
+  color: var(--text);
+  transition: border-color .15s;
+}
+.form-control:focus {
+  outline: none;
+  border-color: var(--teal);
+}
+select.form-control { cursor: pointer; }
+textarea.form-control { resize: vertical; min-height: 80px; }
+
+/* Anamnese sections */
+.anamnese-section { margin-bottom: 32px; }
+.anamnese-section-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 17px;
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Teia */
+.teia-intro { margin-bottom: 20px; font-size: 14px; color: var(--text-2); }
+.sintomas-search {
+  margin-bottom: 16px;
+}
+.sintomas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 8px;
+  max-height: 360px;
+  overflow-y: auto;
+  padding: 4px;
+}
+.sintoma-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  font-size: 13px;
+  background: var(--surface);
+  transition: all .15s;
+  user-select: none;
+}
+.sintoma-chip:hover { border-color: var(--teal); }
+.sintoma-chip input { accent-color: var(--teal); }
+.sintoma-chip.selected {
+  background: var(--teal-bg);
+  border-color: var(--teal);
+  color: var(--teal-text);
+}
+.teia-counter {
   font-size: 13px;
   color: var(--text-2);
-  cursor: pointer;
+  margin-bottom: 12px;
+}
+.nos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.no-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px;
+  background: var(--surface);
+}
+.no-card.no-high { border-color: var(--red); background: var(--red-bg); }
+.no-card.no-med { border-color: var(--amber); background: var(--amber-bg); }
+.no-nome {
+  font-weight: 500;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+.no-pct {
+  font-size: 12px;
+  color: var(--text-2);
+  margin-bottom: 8px;
+}
+.no-bar-track {
+  height: 5px;
+  background: var(--border);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.no-bar-fill {
+  height: 100%;
+  border-radius: 3px;
+  background: var(--teal);
+  transition: width .4s;
+}
+
+/* RM questionnaire */
+.rm-section { margin-bottom: 24px; }
+.rm-section-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 16px;
+  margin-bottom: 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+}
+.rm-question { margin-bottom: 10px; }
+.rm-question label { font-size: 14px; display: flex; gap: 8px; align-items: flex-start; cursor: pointer; }
+.rm-question input[type=checkbox] { margin-top: 3px; accent-color: var(--teal); flex-shrink: 0; }
+
+/* Result */
+.result-score-box {
+  text-align: center;
+  padding: 28px;
+  border-radius: var(--radius-lg);
   margin-bottom: 20px;
-  border: none;
-  background: none;
-  font-family: 'DM Sans', sans-serif;
-  padding: 0;
+  border: 1px solid var(--border);
 }
-.back-link:hover { color: var(--text); }
-
-/* Detail meta grid */
-.meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 16px; font-size: 13px; margin-bottom: 20px; }
-.meta-grid .mk { color: var(--text-2); }
-.meta-grid .mv { color: var(--text); font-weight: 500; }
-
-/* Divider */
-.divider { height: 1px; background: var(--border); margin: 20px 0; }
-
-/* Passcode screen */
-.passcode-wrap { max-width: 360px; margin: 0 auto; padding: 20px 0; }
-
-/* Responsive */
-@media (max-width: 520px) {
-  .row2 { grid-template-columns: 1fr; }
-  .card { padding: 20px; }
-  .score-num { font-size: 36px; }
-  h1 { font-size: 22px; }
-  .nav-tab { padding: 7px 12px; font-size: 12px; }
+.result-score-box .score-num {
+  font-family: 'DM Serif Display', serif;
+  font-size: 56px;
+  line-height: 1;
+  margin-bottom: 8px;
 }
+.result-score-box .score-label { font-size: 14px; color: var(--text-2); }
+.result-score-box.low { background: var(--teal-bg); }
+.result-score-box.mid { background: var(--amber-bg); }
+.result-score-box.high { background: var(--red-bg); }
 
-/* Animations */
-@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-.screen.active { animation: fadeIn .25s ease; }
+.interp-block {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+.interp-block h4 { font-size: 13px; font-weight: 500; margin-bottom: 4px; color: var(--text-2); }
+
+/* Profissional list */
+.paciente-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition: box-shadow .15s;
+}
+.paciente-row:hover { box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+.pr-name { font-weight: 500; font-size: 15px; }
+.pr-meta { font-size: 12px; color: var(--text-3); margin-top: 2px; }
+.pr-badges { display: flex; gap: 6px; flex-wrap: wrap; }
+.badge {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 2px 8px;
+  border-radius: 20px;
+}
+.badge-teal { background: var(--teal-bg); color: var(--teal-text); }
+.badge-amber { background: var(--amber-bg); color: var(--amber-text); }
+.badge-red { background: var(--red-bg); color: var(--red-text); }
+.badge-blue { background: var(--blue-bg); color: var(--blue-text); }
+.badge-gray { background: var(--surface2); color: var(--text-2); }
+
+/* Alert/Toast */
+.alert {
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  font-size: 14px;
+  margin-bottom: 16px;
+  display: none;
+}
+.alert.show { display: block; }
+.alert-error { background: var(--red-bg); color: var(--red-text); border: 1px solid var(--red); }
+.alert-success { background: var(--teal-bg); color: var(--teal-text); border: 1px solid var(--teal); }
+
+/* Radar SVG */
+svg.radar { overflow: visible; display: block; margin: 0 auto; }
+
+/* Misc */
+.page-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 26px;
+  margin-bottom: 6px;
+  letter-spacing: -0.4px;
+}
+.page-sub { font-size: 14px; color: var(--text-2); margin-bottom: 24px; }
+.divider { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
+.text-center { text-align: center; }
+.text-muted { color: var(--text-2); }
+.text-sm { font-size: 13px; }
+.mt-4 { margin-top: 4px; }
+.mt-8 { margin-top: 8px; }
+.mt-12 { margin-top: 12px; }
+.mt-16 { margin-top: 16px; }
+.mt-24 { margin-top: 24px; }
+.mb-4 { margin-bottom: 4px; }
+.mb-8 { margin-bottom: 8px; }
+.mb-16 { margin-bottom: 16px; }
+.mb-24 { margin-bottom: 24px; }
+.gap-8 { display: flex; gap: 8px; }
+.gap-12 { display: flex; gap: 12px; }
+.flex-between { display: flex; align-items: center; justify-content: space-between; }
+
+.success-icon { font-size: 48px; text-align: center; margin-bottom: 16px; }
 </style>
 </head>
 <body>
-
 <div class="app">
-
+  <!-- HEADER -->
   <header class="site-header">
-    <div class="site-logo">Rastreamento<span>.</span></div>
-    <nav class="nav-tabs">
-      <button class="nav-tab active" onclick="switchTab('paciente')">Para o paciente</button>
-      <button class="nav-tab" onclick="switchTab('profissional')">Profissional</button>
-    </nav>
+    <div class="site-logo">Clínica<span>Metabólica</span></div>
+    <div id="header-right"></div>
   </header>
 
-  <!-- TAB PACIENTE -->
-  <div id="tab-paciente">
+  <!-- ===== SECTION HOME ===== -->
+  <div id="section-home" class="main-section active">
 
-    <!-- Identificação -->
-    <div id="s-identificacao" class="screen active">
-      <div class="card">
-        <h1>Rastreamento metabólico</h1>
-        <p class="sub">Preencha seus dados antes de iniciar. O questionário leva cerca de 10 minutos.</p>
-        <div class="row2">
-          <div class="field"><label>Nome completo *</label><input type="text" id="p-nome" placeholder="Seu nome completo" autocomplete="name"></div>
-          <div class="field"><label>Data de nascimento</label><input type="date" id="p-nasc" autocomplete="bday"></div>
+    <!-- Landing: escolha paciente ou profissional -->
+    <div id="s-landing" class="screen active">
+      <div class="text-center mb-24">
+        <h1 class="page-title">Bem-vinda</h1>
+        <p class="page-sub">Selecione como deseja acessar a plataforma.</p>
+      </div>
+      <div class="landing-cards">
+        <div class="landing-card teal-card" onclick="showHomeScreen('s-paciente-login')">
+          <div class="lc-icon">👤</div>
+          <div class="lc-title">Sou paciente</div>
+          <div class="lc-desc">Acesse seus resultados e continue seu acompanhamento</div>
         </div>
-        <div class="row2">
-          <div class="field"><label>Telefone / WhatsApp</label><input type="tel" id="p-tel" placeholder="(11) 99999-9999" autocomplete="tel"></div>
-          <div class="field"><label>E-mail</label><input type="email" id="p-email" placeholder="seu@email.com" autocomplete="email"></div>
+        <div class="landing-card" onclick="showHomeScreen('s-pro-login')">
+          <div class="lc-icon">🩺</div>
+          <div class="lc-title">Sou profissional</div>
+          <div class="lc-desc">Acesse os dados clínicos e questionários das pacientes</div>
         </div>
-        <div id="err-nome" class="err-msg">Por favor, informe seu nome completo.</div>
-        <button class="btn btn-teal btn-block" onclick="iniciarQuestionario()">Iniciar questionário →</button>
       </div>
     </div>
 
-    <!-- Questionário -->
+    <!-- Login paciente -->
+    <div id="s-paciente-login" class="screen">
+      <div class="auth-box">
+        <h2 class="auth-title">Entrar</h2>
+        <p class="auth-sub">Acesse sua conta para ver seus resultados.</p>
+        <div id="login-alert" class="alert alert-error"></div>
+        <div class="form-group">
+          <label class="form-label">E-mail</label>
+          <input type="email" id="login-email" class="form-control" placeholder="seu@email.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Senha</label>
+          <input type="password" id="login-senha" class="form-control" placeholder="••••••">
+        </div>
+        <button class="btn btn-primary btn-block" onclick="doPatientLogin()">Entrar</button>
+        <p class="text-center text-sm mt-16">
+          Não tem conta?
+          <button class="btn-link" onclick="showHomeScreen('s-paciente-cadastro')">Criar conta</button>
+        </p>
+        <p class="text-center text-sm mt-8">
+          <button class="btn-link" onclick="showHomeScreen('s-landing')">← Voltar</button>
+        </p>
+      </div>
+    </div>
+
+    <!-- Cadastro paciente -->
+    <div id="s-paciente-cadastro" class="screen">
+      <div class="auth-box">
+        <h2 class="auth-title">Criar conta</h2>
+        <p class="auth-sub">Preencha seus dados para começar.</p>
+        <div id="cadastro-alert" class="alert alert-error"></div>
+        <div class="form-group">
+          <label class="form-label">Nome completo</label>
+          <input type="text" id="cad-nome" class="form-control" placeholder="Seu nome">
+        </div>
+        <div class="form-group">
+          <label class="form-label">E-mail</label>
+          <input type="email" id="cad-email" class="form-control" placeholder="seu@email.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Senha</label>
+          <input type="password" id="cad-senha" class="form-control" placeholder="Mínimo 6 caracteres">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Data de nascimento</label>
+          <input type="date" id="cad-nasc" class="form-control">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Telefone</label>
+          <input type="tel" id="cad-tel" class="form-control" placeholder="(00) 00000-0000">
+        </div>
+        <button class="btn btn-primary btn-block" onclick="doPatientRegister()">Criar conta</button>
+        <p class="text-center text-sm mt-16">
+          Já tem conta?
+          <button class="btn-link" onclick="showHomeScreen('s-paciente-login')">Entrar</button>
+        </p>
+        <p class="text-center text-sm mt-8">
+          <button class="btn-link" onclick="showHomeScreen('s-landing')">← Voltar</button>
+        </p>
+      </div>
+    </div>
+
+    <!-- Login profissional -->
+    <div id="s-pro-login" class="screen">
+      <div class="auth-box">
+        <h2 class="auth-title">Acesso Profissional</h2>
+        <p class="auth-sub">Digite a senha de acesso clínico.</p>
+        <div id="pro-login-alert" class="alert alert-error"></div>
+        <div class="form-group">
+          <label class="form-label">Senha</label>
+          <input type="password" id="pro-senha-input" class="form-control" placeholder="••••••"
+            onkeydown="if(event.key==='Enter') verificarSenha()">
+        </div>
+        <button class="btn btn-primary btn-block" onclick="verificarSenha()">Entrar</button>
+        <p class="text-center text-sm mt-16">
+          <button class="btn-link" onclick="showHomeScreen('s-landing')">← Voltar</button>
+        </p>
+      </div>
+    </div>
+
+  </div><!-- /section-home -->
+
+  <!-- ===== SECTION PACIENTE ===== -->
+  <div id="section-paciente" class="main-section">
+
+    <!-- Dashboard -->
+    <div id="s-paciente-dash" class="screen active">
+      <div id="patient-dash-content"></div>
+    </div>
+
+    <!-- Anamnese form -->
+    <div id="s-anamnese-form" class="screen">
+      <div class="flex-between mb-24">
+        <div>
+          <h1 class="page-title">Anamnese</h1>
+          <p class="page-sub">Passo 2 de 4 — Informações de saúde</p>
+        </div>
+        <button class="btn btn-secondary btn-sm" onclick="showPatientScreen('s-paciente-dash')">← Dashboard</button>
+      </div>
+      <form id="anamnese-form" onsubmit="return false;">
+        <div id="anamnese-sections-container"></div>
+        <div class="gap-8 mt-24">
+          <button type="button" class="btn btn-primary" onclick="salvarAnamnese()">Salvar anamnese</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Anamnese sucesso -->
+    <div id="s-anamnese-ok" class="screen">
+      <div class="auth-box text-center" style="margin-top:40px;">
+        <div class="success-icon">✅</div>
+        <h2 class="auth-title">Anamnese salva!</h2>
+        <p class="auth-sub">Suas informações de saúde foram registradas com sucesso.</p>
+        <button class="btn btn-primary btn-block" onclick="iniciarTeiaLogado()">Próximo: Teia Metabólica →</button>
+        <button class="btn btn-secondary btn-block mt-8" onclick="showPatientScreen('s-paciente-dash')">Ver dashboard</button>
+      </div>
+    </div>
+
+    <!-- Teia seleção -->
+    <div id="s-teia-selecao" class="screen">
+      <div class="flex-between mb-24">
+        <div>
+          <h1 class="page-title">Teia Metabólica</h1>
+          <p class="page-sub">Passo 3 de 4 — Selecione seus sintomas</p>
+        </div>
+        <button class="btn btn-secondary btn-sm" onclick="showPatientScreen('s-paciente-dash')">← Dashboard</button>
+      </div>
+      <p class="teia-intro">Marque todos os sintomas que você apresenta frequentemente (3 ou mais vezes por semana).</p>
+      <div class="form-group sintomas-search">
+        <input type="search" class="form-control" placeholder="Buscar sintoma…" oninput="filtrarSintomas(this.value)">
+      </div>
+      <div class="teia-counter" id="teia-counter">0 sintomas selecionados</div>
+      <div class="sintomas-grid" id="sintomas-grid"></div>
+      <div class="mt-16">
+        <button class="btn btn-primary" onclick="analisarTeia()">Analisar minha teia →</button>
+      </div>
+    </div>
+
+    <!-- Teia resultado -->
+    <div id="s-teia-resultado" class="screen">
+      <div class="flex-between mb-24">
+        <div>
+          <h1 class="page-title">Resultado — Teia</h1>
+          <p class="page-sub">Passo 3 de 4 concluído</p>
+        </div>
+        <button class="btn btn-secondary btn-sm" onclick="showPatientScreen('s-paciente-dash')">← Dashboard</button>
+      </div>
+      <div id="teia-resultado-content"></div>
+      <div class="mt-24">
+        <button class="btn btn-primary" onclick="iniciarRMLogado()">Próximo: Rastreamento Metabólico →</button>
+      </div>
+    </div>
+
+    <!-- Questionário RM -->
     <div id="s-questionario" class="screen">
-      <div class="card" style="margin-bottom:20px">
-        <h2 id="q-greeting">Olá!</h2>
-        <p class="sub" style="margin-bottom:16px">Avalie cada sintoma de acordo com frequência e intensidade nas últimas semanas.</p>
-        <div class="scale-legend">
-          <span><b>0</b> — Nunca ou quase nunca</span>
-          <span><b>1</b> — Ocasional, efeito leve</span>
-          <span><b>2</b> — Ocasional, efeito severo</span>
-          <span><b>3</b> — Frequente, efeito leve</span>
-          <span><b>4</b> — Frequente, efeito severo</span>
+      <div class="flex-between mb-24">
+        <div>
+          <h1 class="page-title">Rastreamento Metabólico</h1>
+          <p class="page-sub">Passo 4 de 4 — 65 perguntas em 15 seções</p>
         </div>
-        <div class="progress-wrap">
-          <div class="progress-info">
-            <span id="q-prog-label">0 de 65 respondidas</span>
-            <span id="q-prog-pct">0%</span>
-          </div>
-          <div class="progress-track"><div class="progress-fill" id="q-fill" style="width:0%"></div></div>
-        </div>
+        <button class="btn btn-secondary btn-sm" onclick="showPatientScreen('s-paciente-dash')">← Dashboard</button>
       </div>
-      <div id="q-sections"></div>
-      <div id="q-footer" style="display:none;margin-top:8px">
-        <button class="btn btn-teal btn-block" onclick="submitQuestionario()">Ver meu resultado →</button>
+      <div id="rm-questions-container"></div>
+      <div class="mt-24">
+        <button class="btn btn-primary" onclick="submitQuestionario()">Ver meu resultado →</button>
       </div>
     </div>
 
-    <!-- Resultado paciente -->
+    <!-- Resultado RM -->
     <div id="s-resultado" class="screen">
-      <div class="card">
-        <h3>Resultado</h3>
-        <h2 id="r-nome" style="margin-bottom:6px">—</h2>
-        <p style="font-size:12px;color:var(--text-3);margin-bottom:20px" id="r-data">—</p>
-        <div class="score-display">
-          <span class="score-num" id="r-total">0</span>
-          <span class="score-label">pontos no total</span>
+      <div class="flex-between mb-24">
+        <div>
+          <h1 class="page-title">Seu Resultado</h1>
+          <p class="page-sub">Rastreamento Metabólico completo</p>
         </div>
-        <div class="badge badge-ok" id="r-badge">—</div>
-        <div class="divider"></div>
-        <h3>Por sistema</h3>
-        <div class="sys-grid" id="r-sys"></div>
-        <div class="divider"></div>
-        <button class="btn btn-block" onclick="showPacienteScreen('s-identificacao')">Preencher novamente</button>
+        <button class="btn btn-secondary btn-sm" onclick="showPatientScreen('s-paciente-dash')">← Dashboard</button>
+      </div>
+      <div id="resultado-content"></div>
+      <div class="mt-24">
+        <button class="btn btn-primary" onclick="showPatientScreen('s-paciente-dash')">Ver meu perfil →</button>
       </div>
     </div>
 
-  </div>
+  </div><!-- /section-paciente -->
 
-  <!-- TAB PROFISSIONAL -->
-  <div id="tab-profissional" style="display:none">
-
-    <!-- Acesso -->
-    <div id="s-acesso" class="screen active">
-      <div class="card">
-        <div class="passcode-wrap">
-          <h2 style="margin-bottom:6px">Área do profissional</h2>
-          <p class="sub">Digite o código de acesso para ver os resultados dos pacientes.</p>
-          <div class="field"><label>Código de acesso</label><input type="password" id="pro-senha" placeholder="••••••••" onkeydown="if(event.key==='Enter')verificarSenha()"></div>
-          <div id="err-senha" class="err-msg">Código incorreto. Tente novamente.</div>
-          <button class="btn btn-teal btn-block" onclick="verificarSenha()">Entrar →</button>
-          <p style="font-size:12px;color:var(--text-3);margin-top:12px;text-align:center">Código padrão: <b>nutri2024</b> — altere no código HTML</p>
-        </div>
-      </div>
-    </div>
+  <!-- ===== SECTION PROFISSIONAL ===== -->
+  <div id="section-profissional" class="main-section">
 
     <!-- Lista de pacientes -->
-    <div id="s-lista" class="screen">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
+    <div id="s-lista" class="screen active">
+      <div class="flex-between mb-24">
         <div>
-          <h2>Pacientes</h2>
-          <p id="pro-count" style="font-size:13px;color:var(--text-3)">—</p>
+          <h1 class="page-title">Pacientes</h1>
+          <p class="page-sub">Todas as pacientes com dados registrados</p>
         </div>
-        <div style="display:flex;gap:8px">
-          <button class="btn btn-sm" onclick="exportarCSV()">Exportar CSV</button>
-          <button class="btn btn-sm" onclick="loadLista()">Atualizar</button>
+        <div class="gap-8">
+          <button class="btn btn-secondary btn-sm" onclick="exportarCSV()">Exportar CSV</button>
         </div>
       </div>
-      <div class="card" style="padding:4px 20px">
-        <div id="pro-lista"></div>
+      <div class="form-group">
+        <input type="search" class="form-control" placeholder="Buscar paciente…" oninput="filtrarLista(this.value)">
       </div>
+      <div id="lista-pacientes"></div>
     </div>
 
     <!-- Detalhe paciente -->
     <div id="s-detalhe" class="screen">
-      <button class="back-link" onclick="showProScreen('s-lista')">← Voltar à lista</button>
-      <div class="card" id="detalhe-card"></div>
+      <div class="flex-between mb-24">
+        <div>
+          <h1 class="page-title" id="detalhe-nome-titulo">Paciente</h1>
+          <p class="page-sub" id="detalhe-sub"></p>
+        </div>
+        <button class="btn btn-secondary btn-sm" onclick="showProScreen('s-lista')">← Voltar</button>
+      </div>
+      <div id="detalhe-content"></div>
     </div>
 
-  </div>
+    <!-- Anamnese profissional (dados clínicos) -->
+    <div id="s-anamnese-pro" class="screen">
+      <div class="flex-between mb-24">
+        <div>
+          <h1 class="page-title">Dados Clínicos</h1>
+          <p class="page-sub" id="pro-form-sub">Formulário profissional</p>
+        </div>
+        <button class="btn btn-secondary btn-sm" onclick="showProScreen('s-detalhe')">← Voltar</button>
+      </div>
+      <div id="anamnese-pro-container"></div>
+      <div class="mt-24">
+        <button class="btn btn-primary" onclick="salvarAnamnesePro()">Salvar dados clínicos</button>
+      </div>
+    </div>
 
-</div>
+  </div><!-- /section-profissional -->
+
+</div><!-- /.app -->
 
 <script>
-const PASSCODE = 'nutri2024';
-const STORAGE_KEY = 'qrm_resultados';
+// =====================================================================
+// CONSTANTS & STATE
+// =====================================================================
+const PASSCODE = 'Anaenana96';
+const PACIENTES_KEY = 'pacientes_contas_v1';
+const QRM_KEY = 'qrm_resultados';
+const TEIA_KEY = 'teia_resultados';
+const ANAMNESE_KEY = 'anamnese_paciente_v1';
+const ANAMNESE_PRO_KEY = 'anamnese_pro_v1';
 
-const sections = [
-  {name:'Cabeça', items:['Dores de cabeça','Desmaios','Tonturas','Insônia']},
-  {name:'Olhos', items:['Olhos lacrimejantes ou coceira','Olhos inchados, vermelhos ou grudados','Bolsas sob os olhos','Visão turva ou em túnel']},
-  {name:'Ouvidos', items:['Coceira nos ouvidos','Dores de ouvido ou infecções','Zumbido','Surdez']},
-  {name:'Nariz', items:['Coriza','Congestão nasal ou sinusite','Espirros','Excesso de muco']},
-  {name:'Boca e garganta', items:['Tosse crônica','Engasgo com frequência','Rouquidão','Mau hálito','Aftas']},
-  {name:'Pele', items:['Acne','Urticária, erupções ou ressecamento','Queda de cabelo','Vermelhidão e calor','Suor excessivo']},
-  {name:'Coração', items:['Irregularidades nos batimentos','Batimento rápido ou forte','Dor no peito']},
-  {name:'Pulmões', items:['Congestão no peito','Asma ou bronquite','Dificuldade para respirar','Falta de ar']},
-  {name:'Aparelho digestivo', items:['Náusea e vômito','Diarreia','Constipação','Inchaço abdominal','Arrotos e gases','Azia','Dor estomacal']},
-  {name:'Articulações e músculos', items:['Dores nas articulações','Artrite','Rigidez','Fraqueza muscular','Dores pelo corpo']},
-  {name:'Peso', items:['Compulsão alimentar','Desejo excessivo por certos alimentos','Excesso de peso','Retenção de líquidos','Peso abaixo do ideal']},
-  {name:'Energia e atividade', items:['Cansaço, fadiga ou apatia','Hiperatividade','Inquietação']},
-  {name:'Mente', items:['Memória fraca','Confusão ou má compreensão','Dificuldade de concentração','Coordenação motora difícil','Indecisão','Gagueira','Dificuldade de aprendizado']},
-  {name:'Emoções', items:['Mudanças de humor','Ansiedade, medo ou nervosismo','Raiva ou irritabilidade','Depressão','Choro fácil']},
-  {name:'Outros', items:['Doenças frequentes','Urinas frequentes','Coceira ou corrimento genital','Problemas sexuais']}
+let currentPatientAccount = null;
+let proLoggedIn = false;
+let currentPacienteDetalhe = null;
+let anamneseNomeAtual = '';
+let sintomaSelecionados = new Set();
+let todasPerguntas = [];
+
+// =====================================================================
+// TEIA DATA
+// =====================================================================
+const TEIA_NOS = [
+  {
+    id:'digestivo', nome:'Digestivo / Intestinal',
+    desc:'Alterações na digestão, absorção e microbiota intestinal afetam todo o metabolismo.',
+    intervencoes:['Probióticos e prebióticos','Enzimas digestivas','Dieta antiinflamatória','Investigar SIBO / disbiose'],
+    sintomas:['Inchaço abdominal','Gases frequentes','Constipação','Diarreia','Refluxo / azia','Dor abdominal','Alternância intestinal','Digestão lenta','Náuseas','Fezes mal formadas']
+  },
+  {
+    id:'hormonal', nome:'Hormonal / Endócrino',
+    desc:'Desregulação hormonal impacta energia, humor, peso e fertilidade.',
+    intervencoes:['Suporte adrenal','Modulação do cortisol','Equilíbrio estrogênio/progesterona','Suporte tireoidiano'],
+    sintomas:['Cansaço matinal','Ganho de peso fácil','Dificuldade de emagrecer','Irregularidade menstrual','TPM intensa','Queda de cabelo','Unhas fracas','Libido baixa','Calores / ondas de calor','Sensibilidade ao frio']
+  },
+  {
+    id:'inflamatorio', nome:'Inflamatório / Imune',
+    desc:'Inflamação crônica de baixo grau e disfunção imune são raízes de diversas doenças.',
+    intervencoes:['Ômega-3','Curcumina','Vitamina D','Dieta anti-inflamatória','Redução de ultraprocessados'],
+    sintomas:['Dores articulares','Dores musculares','Alergias frequentes','Infecções recorrentes','Sinusite','Urticária','Olhos secos / irritados','Sensibilidade alimentar','Coceira na pele','Inflamação crônica']
+  },
+  {
+    id:'energetico', nome:'Energético / Mitocondrial',
+    desc:'A produção de ATP nas mitocôndrias é fundamental para todas as funções celulares.',
+    intervencoes:['Coenzima Q10','Magnésio','Vitaminas do complexo B','Ácido alfa-lipóico','Gestão do estresse'],
+    sintomas:['Fadiga crônica','Cansaço após exercício','Fraqueza muscular','Dificuldade de recuperação','Sonolência diurna','Névoa mental','Baixa tolerância ao esforço','Sensação de esgotamento','Fibromialgia','Hipersensibilidade a ruídos']
+  },
+  {
+    id:'detox', nome:'Detoxificação / Hepático',
+    desc:'O fígado realiza mais de 500 funções; a sobrecarga tóxica compromete todo o metabolismo.',
+    intervencoes:['Suporte hepático (silimarina)','Glutationa','N-acetilcisteína','Redução de álcool e exposição química','Chá de dente-de-leão'],
+    sintomas:['Dores de cabeça frequentes','Intolerância a gorduras','Olhos amarelados','Coceira difusa','Sensibilidade a cheiros','Ressaca fácil','Urina escura','Fezes claras','Mal-estar após álcool','Sabor amargo na boca']
+  },
+  {
+    id:'neuro', nome:'Neurológico / Mental',
+    desc:'Saúde cerebral depende de nutrientes, neurotransmissores e ausência de neuroinflamação.',
+    intervencoes:['Magnésio treonato','Ômega-3 DHA','Vitaminas B6/B12/folato','Manejo do estresse','Sono de qualidade'],
+    sintomas:['Ansiedade','Depressão','Dificuldade de concentração','Esquecimento','Insônia','Irritabilidade','Impulsividade','Pensamentos acelerados','Baixa motivação','Humor instável']
+  },
+  {
+    id:'cardiovascular', nome:'Cardiovascular / Circulatório',
+    desc:'Saúde vascular afeta perfusão de todos os órgãos e tecidos.',
+    intervencoes:['Magnésio','CoQ10','Vitamina K2','Ômega-3','Atividade física regular'],
+    sintomas:['Palpitações','Pressão alta','Extremidades frias','Varizes','Edema nos pés','Tontura ao levantar','Falta de ar ao esforço','Formigamentos','Pressão baixa','Zumbido no ouvido']
+  },
+  {
+    id:'metabolico', nome:'Metabólico / Glicêmico',
+    desc:'Resistência insulínica e disglicemia afetam peso, energia e risco cardiometabólico.',
+    intervencoes:['Berberina','Cromo','Magnésio','Dieta low-carb / baixo índice glicêmico','Exercício resistido'],
+    sintomas:['Vontade de doce','Hipoglicemia','Tontura por jejum','Ganho de peso abdominal','Triglicérides altos','Glicemia elevada','Cansaço pós-refeição','Fome constante','Acantose nigricans','Síndrome metabólica']
+  }
 ];
 
-const totalQ = sections.reduce((a,s) => a + s.items.length, 0);
-let scores = {};
-let currentPaciente = {};
+const SINTOMAS_DB = TEIA_NOS.flatMap(n => n.sintomas.map(s => ({sintoma:s, no:n.id})));
 
-// ------- STORAGE -------
-function getRecords() {
-  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }
-  catch(e) { return []; }
-}
-function saveRecord(r) {
-  const list = getRecords();
-  list.unshift(r);
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+// =====================================================================
+// RM PERGUNTAS (65 em 15 seções)
+// =====================================================================
+const RM_SECOES = [
+  {
+    titulo:'1. Cabeça',
+    perguntas:[
+      'Dores de cabeça frequentes',
+      'Enxaqueca',
+      'Tonturas',
+      'Insônia ou dificuldade para dormir',
+      'Dificuldade de concentração ou memória'
+    ]
+  },
+  {
+    titulo:'2. Olhos, Ouvidos, Nariz e Garganta',
+    perguntas:[
+      'Olhos irritados, vermelhos ou com coceira',
+      'Visão turva ou embaçada',
+      'Ouvidos entupidos, coceira ou infecções recorrentes',
+      'Nariz entupido ou coriza frequente',
+      'Sinusite crônica',
+      'Garganta inflamada com frequência'
+    ]
+  },
+  {
+    titulo:'3. Coração e Pulmão',
+    perguntas:[
+      'Palpitações ou coração acelerado',
+      'Dor no peito',
+      'Falta de ar ao se esforçar',
+      'Respiração curta em repouso'
+    ]
+  },
+  {
+    titulo:'4. Trato Digestório',
+    perguntas:[
+      'Náuseas ou vômitos',
+      'Diarreia',
+      'Constipação',
+      'Inchaço abdominal',
+      'Dores ou cólicas abdominais',
+      'Alternância entre diarreia e constipação',
+      'Refluxo ou azia'
+    ]
+  },
+  {
+    titulo:'5. Articulações e Músculos',
+    perguntas:[
+      'Dores articulares',
+      'Artrite ou artrose',
+      'Rigidez matinal',
+      'Dores musculares difusas',
+      'Fraqueza muscular',
+      'Câimbras frequentes'
+    ]
+  },
+  {
+    titulo:'6. Pele',
+    perguntas:[
+      'Acne ou espinhas',
+      'Urticária',
+      'Eczema ou psoríase',
+      'Pele seca ou descamativa',
+      'Coceira generalizada',
+      'Manchas ou hiperpigmentação'
+    ]
+  },
+  {
+    titulo:'7. Energia e Atividade',
+    perguntas:[
+      'Fadiga crônica',
+      'Cansaço após pequenos esforços',
+      'Sonolência diurna excessiva',
+      'Sensação de esgotamento ao final do dia'
+    ]
+  },
+  {
+    titulo:'8. Mente e Emoções',
+    perguntas:[
+      'Ansiedade frequente',
+      'Depressão ou tristeza persistente',
+      'Irritabilidade ou mudanças de humor',
+      'Dificuldade de aprendizado',
+      'Pensamentos acelerados ou obsessivos'
+    ]
+  },
+  {
+    titulo:'9. Peso e Composição Corporal',
+    perguntas:[
+      'Dificuldade para emagrecer',
+      'Ganho de peso fácil',
+      'Retenção de líquidos',
+      'Celulite'
+    ]
+  },
+  {
+    titulo:'10. Hormonal / Reprodutivo',
+    perguntas:[
+      'TPM intensa',
+      'Cólicas menstruais severas',
+      'Irregularidade no ciclo menstrual',
+      'Diminuição da libido',
+      'Ondas de calor'
+    ]
+  },
+  {
+    titulo:'11. Imunidade',
+    perguntas:[
+      'Resfriados frequentes (mais de 4 por ano)',
+      'Infecções recorrentes (urinária, fúngica, etc.)',
+      'Alergias alimentares ou ambientais',
+      'Doenças autoimunes'
+    ]
+  },
+  {
+    titulo:'12. Metabólico / Glicêmico',
+    perguntas:[
+      'Vontade intensa de doces',
+      'Hipoglicemia (fraqueza, tontura por jejum)',
+      'Diagnóstico de diabetes ou pré-diabetes',
+      'Colesterol ou triglicérides elevados'
+    ]
+  },
+  {
+    titulo:'13. Tireóide / Adrenal',
+    perguntas:[
+      'Sensibilidade ao frio',
+      'Queda de cabelo',
+      'Unhas quebradiças',
+      'Hipotireoidismo diagnosticado'
+    ]
+  },
+  {
+    titulo:'14. Detoxificação',
+    perguntas:[
+      'Sensibilidade a odores químicos',
+      'Ressaca fácil ou intolerância ao álcool',
+      'Intolerância a gorduras ou alimentos pesados',
+      'Mal-estar após exposição a produtos químicos'
+    ]
+  },
+  {
+    titulo:'15. Outros',
+    perguntas:[
+      'Hábito de tomar muitos medicamentos',
+      'Alto nível de estresse crônico',
+      'Trabalho noturno ou privação de sono frequente'
+    ]
+  }
+];
+
+// =====================================================================
+// ANAMNESE FORM SECTIONS
+// =====================================================================
+const ANAMNESE_SECOES = [
+  {
+    titulo:'Histórico Pessoal e Familiar',
+    campos:[
+      {id:'hist_pessoal', label:'Histórico pessoal de doenças', tipo:'textarea', placeholder:'Descreva diagnósticos anteriores, cirurgias, hospitalizações...'},
+      {id:'hist_familiar', label:'Histórico familiar', tipo:'textarea', placeholder:'Doenças na família (diabetes, câncer, cardiopatia, autoimune...)'},
+      {id:'medicamentos', label:'Medicamentos em uso', tipo:'textarea', placeholder:'Nome, dose e frequência de cada medicamento'},
+      {id:'suplementos', label:'Suplementos em uso', tipo:'textarea', placeholder:'Vitaminas, minerais, fitoterápicos...'}
+    ]
+  },
+  {
+    titulo:'Queixa Principal e Objetivos',
+    campos:[
+      {id:'queixa_principal', label:'Queixa principal', tipo:'textarea', placeholder:'O que trouxe você até aqui? Descreva em detalhes...'},
+      {id:'objetivos', label:'Objetivos com o acompanhamento', tipo:'textarea', placeholder:'O que você espera alcançar?'},
+      {id:'tempo_queixa', label:'Há quanto tempo apresenta essa queixa?', tipo:'text', placeholder:'Ex: 2 anos, desde a gravidez...'}
+    ]
+  },
+  {
+    titulo:'Alimentação e Hábitos',
+    campos:[
+      {id:'refeicoes_dia', label:'Quantas refeições faz por dia?', tipo:'select', opcoes:['1-2','3','4','5 ou mais']},
+      {id:'restricoes', label:'Restrições ou intolerâncias alimentares', tipo:'textarea', placeholder:'Glúten, lactose, alergias...'},
+      {id:'alimentos_evita', label:'Alimentos que evita', tipo:'textarea', placeholder:'Quais e por quê?'},
+      {id:'alimentos_ama', label:'Alimentos que consome com frequência / cravings', tipo:'textarea', placeholder:'O que você come com mais frequência?'},
+      {id:'agua', label:'Consumo diário de água', tipo:'select', opcoes:['Menos de 1L','1-1,5L','1,5-2L','Mais de 2L']},
+      {id:'alcool', label:'Consumo de álcool', tipo:'select', opcoes:['Não bebo','Ocasional (até 1x/semana)','Moderado (2-3x/semana)','Frequente (diário ou quase)']},
+      {id:'cafe', label:'Consumo de café / cafeína', tipo:'select', opcoes:['Não consumo','1 xícara/dia','2-3 xícaras/dia','Mais de 3 xícaras/dia']}
+    ]
+  },
+  {
+    titulo:'Sono e Estresse',
+    campos:[
+      {id:'horas_sono', label:'Horas de sono por noite', tipo:'select', opcoes:['Menos de 5h','5-6h','6-7h','7-8h','Mais de 8h']},
+      {id:'qualidade_sono', label:'Qualidade do sono', tipo:'select', opcoes:['Muito ruim','Ruim','Regular','Boa','Muito boa']},
+      {id:'nivel_estresse', label:'Nível de estresse percebido (0-10)', tipo:'select', opcoes:['0-2 (baixo)','3-4','5-6','7-8','9-10 (muito alto)']},
+      {id:'pratica_relaxamento', label:'Pratica alguma técnica de relaxamento?', tipo:'select', opcoes:['Não','Meditação','Yoga','Respiração','Outra']}
+    ]
+  },
+  {
+    titulo:'Atividade Física',
+    campos:[
+      {id:'ativ_fisica', label:'Pratica atividade física?', tipo:'select', opcoes:['Não pratico','Às vezes (irregular)','1-2x por semana','3-4x por semana','5 ou mais vezes por semana']},
+      {id:'tipo_atividade', label:'Tipo de atividade', tipo:'text', placeholder:'Caminhada, musculação, natação, yoga...'},
+      {id:'duracao_atividade', label:'Duração média por sessão', tipo:'select', opcoes:['Não pratico','Menos de 30 min','30-45 min','45-60 min','Mais de 60 min']}
+    ]
+  },
+  {
+    titulo:'Sistema Digestório',
+    campos:[
+      {id:'freq_intestinal', label:'Frequência intestinal', tipo:'select', opcoes:['Menos de 3x por semana','3-6x por semana','1x ao dia','2-3x ao dia','Mais de 3x ao dia']},
+      {id:'consistencia_fezes', label:'Consistência das fezes (Escala Bristol)', tipo:'select', opcoes:['Tipo 1-2 (ressecadas)','Tipo 3-4 (normais)','Tipo 5-6 (amolecidas)','Tipo 7 (líquidas)']},
+      {id:'sintomas_digestivos', label:'Sintomas digestivos', tipo:'textarea', placeholder:'Inchaço, gases, refluxo, náuseas, dores...'}
+    ]
+  },
+  {
+    titulo:'Ciclo Menstrual',
+    campos:[
+      {id:'ciclo_regular', label:'Ciclo menstrual', tipo:'select', opcoes:['Regular (28-32 dias)','Irregular','Amenorreia','Menopausa','Uso de anticoncepcional','Não se aplica']},
+      {id:'duracao_ciclo', label:'Duração do ciclo (dias)', tipo:'text', placeholder:'Ex: 28 dias'},
+      {id:'sintomas_menstruais', label:'Sintomas menstruais', tipo:'textarea', placeholder:'Cólica, TPM, sangramento intenso, coágulos...'}
+    ]
+  },
+  {
+    titulo:'Saúde Mental e Emocional',
+    campos:[
+      {id:'ansiedade', label:'Ansiedade', tipo:'select', opcoes:['Não tenho','Leve','Moderada','Intensa','Diagnosticada/tratada']},
+      {id:'depressao', label:'Depressão', tipo:'select', opcoes:['Não tenho','Leve','Moderada','Intensa','Diagnosticada/tratada']},
+      {id:'qualidade_vida', label:'Como avalia sua qualidade de vida? (0-10)', tipo:'select', opcoes:['0-2','3-4','5-6','7-8','9-10']},
+      {id:'obs_emocional', label:'Observações emocionais', tipo:'textarea', placeholder:'Situações de vida, traumas, fatores de estresse importantes...'}
+    ]
+  },
+  {
+    titulo:'Exames Recentes',
+    campos:[
+      {id:'exames_realizados', label:'Exames realizados recentemente', tipo:'textarea', placeholder:'Tipo de exame, data e resultados relevantes...'},
+      {id:'diagnosticos_atuais', label:'Diagnósticos atuais', tipo:'textarea', placeholder:'Condições de saúde atualmente diagnosticadas...'}
+    ]
+  },
+  {
+    titulo:'Observações Gerais',
+    campos:[
+      {id:'obs_gerais', label:'Algo mais que queira compartilhar?', tipo:'textarea', placeholder:'Informações adicionais relevantes para seu acompanhamento...'}
+    ]
+  }
+];
+
+// =====================================================================
+// ANAMNESE PROFISSIONAL SECTIONS
+// =====================================================================
+const ANAMNESE_PRO_SECOES = [
+  {
+    titulo:'Avaliação Antropométrica',
+    campos:[
+      {id:'pro_peso', label:'Peso (kg)', tipo:'text', placeholder:'00.0'},
+      {id:'pro_altura', label:'Altura (cm)', tipo:'text', placeholder:'000'},
+      {id:'pro_imc', label:'IMC calculado', tipo:'text', placeholder:'00.0'},
+      {id:'pro_circunf_abdominal', label:'Circunferência abdominal (cm)', tipo:'text', placeholder:'00'},
+      {id:'pro_circunf_quadril', label:'Circunferência do quadril (cm)', tipo:'text', placeholder:'00'},
+      {id:'pro_perc_gordura', label:'% gordura corporal', tipo:'text', placeholder:'00.0'},
+      {id:'pro_massa_muscular', label:'Massa muscular (kg)', tipo:'text', placeholder:'00.0'}
+    ]
+  },
+  {
+    titulo:'Exames Laboratoriais',
+    campos:[
+      {id:'pro_glicemia', label:'Glicemia de jejum (mg/dL)', tipo:'text', placeholder:''},
+      {id:'pro_insulina', label:'Insulina de jejum (µUI/mL)', tipo:'text', placeholder:''},
+      {id:'pro_hba1c', label:'HbA1c (%)', tipo:'text', placeholder:''},
+      {id:'pro_colesterol_total', label:'Colesterol total (mg/dL)', tipo:'text', placeholder:''},
+      {id:'pro_hdl', label:'HDL (mg/dL)', tipo:'text', placeholder:''},
+      {id:'pro_ldl', label:'LDL (mg/dL)', tipo:'text', placeholder:''},
+      {id:'pro_triglicerides', label:'Triglicérides (mg/dL)', tipo:'text', placeholder:''},
+      {id:'pro_tsh', label:'TSH (µUI/mL)', tipo:'text', placeholder:''},
+      {id:'pro_t4_livre', label:'T4 livre (ng/dL)', tipo:'text', placeholder:''},
+      {id:'pro_vitamina_d', label:'Vitamina D 25(OH) (ng/mL)', tipo:'text', placeholder:''},
+      {id:'pro_ferritina', label:'Ferritina (ng/mL)', tipo:'text', placeholder:''},
+      {id:'pro_hemoglobina', label:'Hemoglobina (g/dL)', tipo:'text', placeholder:''},
+      {id:'pro_pcr', label:'PCR (mg/L)', tipo:'text', placeholder:''},
+      {id:'pro_vhs', label:'VHS (mm/h)', tipo:'text', placeholder:''}
+    ]
+  },
+  {
+    titulo:'Avaliação Clínica',
+    campos:[
+      {id:'pro_pressao', label:'Pressão arterial (mmHg)', tipo:'text', placeholder:'000/00'},
+      {id:'pro_fc', label:'Frequência cardíaca (bpm)', tipo:'text', placeholder:''},
+      {id:'pro_hipotese_diagnostica', label:'Hipótese diagnóstica / CID', tipo:'textarea', placeholder:'Principais diagnósticos funcionais e convencionais...'},
+      {id:'pro_classificacao_risco', label:'Classificação de risco', tipo:'select', opcoes:['Baixo','Moderado','Alto','Muito alto']},
+      {id:'pro_fase_ciclo', label:'Fase do ciclo menstrual', tipo:'select', opcoes:['Folicular','Ovulatória','Lútea','Menstrual','Não se aplica','Desconhecida']},
+      {id:'pro_obs_clinica', label:'Observações clínicas', tipo:'textarea', placeholder:'Sinais e sintomas observados na consulta...'}
+    ]
+  },
+  {
+    titulo:'Conduta Nutricional',
+    campos:[
+      {id:'pro_objetivo_nutri', label:'Objetivo nutricional prioritário', tipo:'textarea', placeholder:'Perda de peso, modulação inflamatória, saúde intestinal...'},
+      {id:'pro_plano_alimentar', label:'Plano alimentar prescrito', tipo:'textarea', placeholder:'Descrição do padrão alimentar recomendado...'},
+      {id:'pro_restricoes_prescritas', label:'Restrições prescritas', tipo:'textarea', placeholder:'Alimentos a evitar ou eliminar...'},
+      {id:'pro_suplementos_prescritos', label:'Suplementos prescritos', tipo:'textarea', placeholder:'Nome, dose e orientações de cada suplemento...'},
+      {id:'pro_orientacoes', label:'Orientações complementares', tipo:'textarea', placeholder:'Estilo de vida, sono, exercício, outras recomendações...'},
+      {id:'pro_retorno', label:'Prazo para retorno', tipo:'text', placeholder:'Ex: 30 dias, 6 semanas...'}
+    ]
+  }
+];
+
+// =====================================================================
+// NAVIGATION
+// =====================================================================
+function showSection(id) {
+  document.querySelectorAll('.main-section').forEach(s => s.classList.remove('active'));
+  const el = document.getElementById(id);
+  if (el) el.classList.add('active');
+  window.scrollTo(0, 0);
 }
 
-// ------- TABS -------
-function switchTab(tab) {
-  document.querySelectorAll('.nav-tab').forEach((b,i) => b.classList.toggle('active', (i===0) === (tab==='paciente')));
-  document.getElementById('tab-paciente').style.display = tab === 'paciente' ? '' : 'none';
-  document.getElementById('tab-profissional').style.display = tab === 'profissional' ? '' : 'none';
+function showHomeScreen(id) {
+  document.querySelectorAll('#section-home .screen').forEach(s => s.classList.remove('active'));
+  const el = document.getElementById(id);
+  if (el) el.classList.add('active');
+  window.scrollTo(0, 0);
 }
 
-function showPacienteScreen(id) {
-  document.querySelectorAll('#tab-paciente .screen').forEach(s => s.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  window.scrollTo({top:0, behavior:'smooth'});
+function showPatientScreen(id) {
+  document.querySelectorAll('#section-paciente .screen').forEach(s => s.classList.remove('active'));
+  const el = document.getElementById(id);
+  if (el) el.classList.add('active');
+  if (id === 's-paciente-dash') renderPatientDashboard();
+  window.scrollTo(0, 0);
 }
+
 function showProScreen(id) {
-  document.querySelectorAll('#tab-profissional .screen').forEach(s => s.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  window.scrollTo({top:0, behavior:'smooth'});
-  if(id === 's-lista') loadLista();
+  document.querySelectorAll('#section-profissional .screen').forEach(s => s.classList.remove('active'));
+  const el = document.getElementById(id);
+  if (el) el.classList.add('active');
+  if (id === 's-lista') loadLista();
+  window.scrollTo(0, 0);
 }
 
-// ------- CLASSIFICAÇÃO -------
-function classify(total) {
-  if (total < 20) return { label: 'Saudável — baixa probabilidade de hipersensibilidade', cls: 'badge-ok', color: '#27500A' };
-  if (total < 30) return { label: 'Atenção — monitorar sinais e sintomas', cls: 'badge-alert', color: '#7A4800' };
-  if (total < 40) return { label: 'Hipersensibilidade sugestiva (> 30 pts)', cls: 'badge-mod', color: '#8A4A00' };
-  if (total < 100) return { label: 'Hipersensibilidade confirmada (> 40 pts)', cls: 'badge-high', color: '#7D241B' };
-  return { label: 'Saúde comprometida — múltiplos sistemas afetados (> 100 pts)', cls: 'badge-high', color: '#7D241B' };
-}
-
-function barColor(pct) {
-  if (pct < 30) return '#1D7A6A';
-  if (pct < 60) return '#B86E00';
-  return '#C0392B';
-}
-
-// ------- PACIENTE -------
-function iniciarQuestionario() {
-  const nome = document.getElementById('p-nome').value.trim();
-  if (!nome) { document.getElementById('err-nome').style.display = 'block'; return; }
-  document.getElementById('err-nome').style.display = 'none';
-  currentPaciente = {
-    nome,
-    nascimento: document.getElementById('p-nasc').value,
-    telefone: document.getElementById('p-tel').value.trim(),
-    email: document.getElementById('p-email').value.trim(),
-    data: new Date().toISOString(),
-    id: Date.now() + '-' + Math.random().toString(36).slice(2,6)
-  };
-  scores = {};
-  sections.forEach((s,si) => s.items.forEach((_,qi) => { scores[`${si}-${qi}`] = null; }));
-  renderQuestionario();
-  showPacienteScreen('s-questionario');
-}
-
-function renderQuestionario() {
-  document.getElementById('q-greeting').textContent = 'Olá, ' + currentPaciente.nome.split(' ')[0] + '!';
-  document.getElementById('q-sections').innerHTML = sections.map((s,si) => `
-    <div class="section-block">
-      <div class="section-header">
-        <span class="section-title">${s.name}</span>
-        <span class="section-pts" id="spts-${si}">— pts</span>
-      </div>
-      ${s.items.map((item,qi) => `
-        <div class="q-row">
-          <span class="q-text">${item}</span>
-          <div class="score-btns" id="btns-${si}-${qi}">
-            ${[0,1,2,3,4].map(v => `<button class="sbtn" onclick="setScore(${si},${qi},${v})">${v}</button>`).join('')}
-          </div>
-        </div>`).join('')}
-    </div>`).join('');
-  updateProgress();
-}
-
-function setScore(si, qi, v) {
-  scores[`${si}-${qi}`] = v;
-  const btns = document.getElementById(`btns-${si}-${qi}`);
-  btns.querySelectorAll('.sbtn').forEach((b,i) => { b.className = 'sbtn' + (i === v ? ' s' + v : ''); });
-  const secTotal = sections[si].items.reduce((a,_,q2) => a + (scores[`${si}-${q2}`] ?? 0), 0);
-  document.getElementById(`spts-${si}`).textContent = secTotal + ' pts';
-  updateProgress();
-}
-
-function updateProgress() {
-  const answered = Object.values(scores).filter(v => v !== null).length;
-  const pct = Math.round(answered / totalQ * 100);
-  document.getElementById('q-fill').style.width = pct + '%';
-  document.getElementById('q-prog-label').textContent = answered + ' de ' + totalQ + ' respondidas';
-  document.getElementById('q-prog-pct').textContent = pct + '%';
-  document.getElementById('q-footer').style.display = answered === totalQ ? 'block' : 'none';
-}
-
-function calcSystems() {
-  return sections.map((s,si) => {
-    const max = s.items.length * 4;
-    const pts = s.items.reduce((a,_,qi) => a + (scores[`${si}-${qi}`] ?? 0), 0);
-    return { name: s.name, pts, max, pct: Math.round(pts / max * 100) };
-  });
-}
-
-function submitQuestionario() {
-  const total = Object.values(scores).reduce((a,b) => a + (b ?? 0), 0);
-  const systems = calcSystems();
-  const record = { ...currentPaciente, total, systems, scores: {...scores} };
-  saveRecord(record);
-  renderResultadoPaciente(record);
-  showPacienteScreen('s-resultado');
-}
-
-function renderResultadoPaciente(r) {
-  document.getElementById('r-nome').textContent = r.nome;
-  document.getElementById('r-data').textContent = 'Preenchido em ' + new Date(r.data).toLocaleDateString('pt-BR', {day:'2-digit',month:'long',year:'numeric'});
-  document.getElementById('r-total').textContent = r.total;
-  const cls = classify(r.total);
-  const badge = document.getElementById('r-badge');
-  badge.className = 'badge ' + cls.cls;
-  badge.textContent = cls.label;
-  document.getElementById('r-sys').innerHTML = r.systems.map(s => {
-    const fc = barColor(s.pct);
-    return `<div class="sys-card">
-      <div class="sys-name">${s.name}</div>
-      <div class="sys-score">${s.pts} <span>/ ${s.max}</span></div>
-      <div class="sys-bar"><div class="sys-bar-fill" style="width:${s.pct}%;background:${fc}"></div></div>
-    </div>`;
-  }).join('');
-}
-
-// ------- PROFISSIONAL -------
-function verificarSenha() {
-  const v = document.getElementById('pro-senha').value;
-  if (v === PASSCODE) {
-    document.getElementById('err-senha').style.display = 'none';
-    showProScreen('s-lista');
+// =====================================================================
+// HEADER
+// =====================================================================
+function updateHeader() {
+  const el = document.getElementById('header-right');
+  if (currentPatientAccount) {
+    el.innerHTML = `
+      <div class="header-user">
+        <span>Olá, <strong>${currentPatientAccount.nome.split(' ')[0]}</strong></span>
+        <button class="btn-logout" onclick="doPatientLogout()">Sair</button>
+      </div>`;
+  } else if (proLoggedIn) {
+    el.innerHTML = `
+      <div class="header-user">
+        <span><strong>Profissional</strong></span>
+        <button class="btn-logout" onclick="doProLogout()">Sair</button>
+      </div>`;
   } else {
-    document.getElementById('err-senha').style.display = 'block';
+    el.innerHTML = '';
   }
 }
 
-function initials(nome) {
-  return nome.split(' ').filter(Boolean).map(w => w[0]).slice(0,2).join('').toUpperCase();
+// =====================================================================
+// AUTH — PATIENT
+// =====================================================================
+function getContas() {
+  try { return JSON.parse(localStorage.getItem(PACIENTES_KEY) || '[]'); } catch { return []; }
+}
+function saveContas(arr) {
+  localStorage.setItem(PACIENTES_KEY, JSON.stringify(arr));
 }
 
-function loadLista() {
-  const records = getRecords();
-  document.getElementById('pro-count').textContent = records.length === 0
-    ? 'Nenhum resultado ainda'
-    : records.length + ' resultado' + (records.length > 1 ? 's' : '') + ' registrado' + (records.length > 1 ? 's' : '');
+function doPatientLogin() {
+  const email = document.getElementById('login-email').value.trim().toLowerCase();
+  const senha = document.getElementById('login-senha').value;
+  const alertEl = document.getElementById('login-alert');
 
-  const lista = document.getElementById('pro-lista');
-  if (records.length === 0) {
-    lista.innerHTML = '<div class="empty-state">Nenhum paciente preencheu o questionário ainda.</div>';
+  function showErr(msg) {
+    alertEl.textContent = msg;
+    alertEl.className = 'alert alert-error show';
+  }
+
+  if (!email || !senha) { showErr('Preencha e-mail e senha.'); return; }
+
+  const contas = getContas();
+  const conta = contas.find(c => c.email.toLowerCase() === email && c.senha === senha);
+  if (!conta) { showErr('E-mail ou senha incorretos.'); return; }
+
+  alertEl.className = 'alert';
+  currentPatientAccount = conta;
+  updateHeader();
+  showSection('section-paciente');
+  showPatientScreen('s-paciente-dash');
+}
+
+function doPatientRegister() {
+  const nome = document.getElementById('cad-nome').value.trim();
+  const email = document.getElementById('cad-email').value.trim().toLowerCase();
+  const senha = document.getElementById('cad-senha').value;
+  const nasc = document.getElementById('cad-nasc').value;
+  const tel = document.getElementById('cad-tel').value.trim();
+  const alertEl = document.getElementById('cadastro-alert');
+
+  function showErr(msg) {
+    alertEl.textContent = msg;
+    alertEl.className = 'alert alert-error show';
+  }
+
+  if (!nome) { showErr('Informe seu nome.'); return; }
+  if (!email || !email.includes('@')) { showErr('Informe um e-mail válido.'); return; }
+  if (senha.length < 6) { showErr('Senha deve ter ao menos 6 caracteres.'); return; }
+
+  const contas = getContas();
+  if (contas.find(c => c.email.toLowerCase() === email)) {
+    showErr('Já existe uma conta com este e-mail. Faça login.'); return;
+  }
+
+  const novaConta = {
+    id: 'p_' + Date.now(),
+    nome, email, senha, nascimento: nasc, telefone: tel,
+    dataCadastro: new Date().toISOString()
+  };
+  contas.push(novaConta);
+  saveContas(contas);
+
+  alertEl.className = 'alert';
+  currentPatientAccount = novaConta;
+  updateHeader();
+  showSection('section-paciente');
+  showPatientScreen('s-paciente-dash');
+}
+
+function doPatientLogout() {
+  currentPatientAccount = null;
+  updateHeader();
+  showSection('section-home');
+  showHomeScreen('s-landing');
+}
+
+// =====================================================================
+// AUTH — PROFESSIONAL
+// =====================================================================
+function verificarSenha() {
+  const input = document.getElementById('pro-senha-input');
+  const alertEl = document.getElementById('pro-login-alert');
+  if (input.value === PASSCODE) {
+    alertEl.className = 'alert';
+    input.value = '';
+    proLoggedIn = true;
+    updateHeader();
+    showSection('section-profissional');
+    showProScreen('s-lista');
+  } else {
+    alertEl.textContent = 'Senha incorreta.';
+    alertEl.className = 'alert alert-error show';
+  }
+}
+
+function doProLogout() {
+  proLoggedIn = false;
+  currentPacienteDetalhe = null;
+  updateHeader();
+  showSection('section-home');
+  showHomeScreen('s-landing');
+}
+
+// =====================================================================
+// PATIENT DASHBOARD
+// =====================================================================
+function getAnamneseByAccount() {
+  if (!currentPatientAccount) return null;
+  try {
+    const lista = JSON.parse(localStorage.getItem(ANAMNESE_KEY) || '[]');
+    return lista.find(a => a.email === currentPatientAccount.email) ||
+           lista.find(a => a.nome && a.nome.toLowerCase() === currentPatientAccount.nome.toLowerCase()) ||
+           null;
+  } catch { return null; }
+}
+
+function getRMByAccount() {
+  if (!currentPatientAccount) return [];
+  try {
+    const lista = JSON.parse(localStorage.getItem(QRM_KEY) || '[]');
+    return lista.filter(r => r.email === currentPatientAccount.email ||
+      (r.nome && r.nome.toLowerCase() === currentPatientAccount.nome.toLowerCase()));
+  } catch { return []; }
+}
+
+function getTeiaByAccount() {
+  if (!currentPatientAccount) return [];
+  try {
+    const lista = JSON.parse(localStorage.getItem(TEIA_KEY) || '[]');
+    return lista.filter(r => r.email === currentPatientAccount.email ||
+      (r.nome && r.nome.toLowerCase() === currentPatientAccount.nome.toLowerCase()));
+  } catch { return []; }
+}
+
+function getNextStep() {
+  const anamnese = getAnamneseByAccount();
+  const teias = getTeiaByAccount();
+  const rms = getRMByAccount();
+  if (!anamnese) return 'anamnese';
+  if (!teias.length) return 'teia';
+  if (!rms.length) return 'rm';
+  return 'done';
+}
+
+function renderPatientDashboard() {
+  if (!currentPatientAccount) return;
+  const next = getNextStep();
+  const anamnese = getAnamneseByAccount();
+  const teias = getTeiaByAccount();
+  const rms = getRMByAccount();
+
+  const steps = [
+    { num:'1', name:'Cadastro', ico:'👤', key:'done' },
+    { num:'2', name:'Anamnese', ico:'📋', key: anamnese ? 'done' : (next === 'anamnese' ? 'active' : 'locked') },
+    { num:'3', name:'Teia', ico:'🕸️', key: teias.length ? 'done' : (next === 'teia' ? 'active' : 'locked') },
+    { num:'4', name:'Rastreamento', ico:'🔬', key: rms.length ? 'done' : (next === 'rm' ? 'active' : 'locked') }
+  ];
+
+  let stepsHtml = steps.map(s => `
+    <div class="step-card ${s.key}">
+      <div class="step-num">Passo ${s.num}</div>
+      <div class="step-ico">${s.ico}</div>
+      <div class="step-name">${s.name}</div>
+    </div>`).join('');
+
+  // Next action button
+  let actionHtml = '';
+  if (next === 'anamnese') {
+    actionHtml = `<button class="btn btn-primary" onclick="iniciarAnamneseLogado()">Iniciar Anamnese →</button>`;
+  } else if (next === 'teia') {
+    actionHtml = `<button class="btn btn-primary" onclick="iniciarTeiaLogado()">Iniciar Teia Metabólica →</button>`;
+  } else if (next === 'rm') {
+    actionHtml = `<button class="btn btn-primary" onclick="iniciarRMLogado()">Iniciar Rastreamento Metabólico →</button>`;
+  } else {
+    actionHtml = `<p class="text-muted text-sm">Você completou todos os questionários. Refaça qualquer etapa abaixo quando desejar atualizar.</p>
+      <div class="gap-8 mt-12">
+        <button class="btn btn-secondary btn-sm" onclick="iniciarAnamneseLogado()">Refazer Anamnese</button>
+        <button class="btn btn-secondary btn-sm" onclick="iniciarTeiaLogado()">Refazer Teia</button>
+        <button class="btn btn-secondary btn-sm" onclick="iniciarRMLogado()">Refazer RM</button>
+      </div>`;
+  }
+
+  // History
+  let histHtml = '';
+  const allItems = [
+    ...rms.map(r => ({ tipo:'RM', data: r.data, score: r.total, label: 'Rastreamento Metabólico' })),
+    ...teias.map(t => ({ tipo:'Teia', data: t.data, score: null, label: 'Teia Metabólica' })),
+    ...(anamnese ? [{ tipo:'Anamnese', data: anamnese.data, score: null, label: 'Anamnese' }] : [])
+  ].sort((a, b) => new Date(b.data) - new Date(a.data));
+
+  if (allItems.length) {
+    histHtml = `<h3 style="font-family:'DM Serif Display',serif;font-size:18px;margin-bottom:16px;">Histórico</h3>
+      <div class="hist-list">` +
+      allItems.map(item => {
+        const d = item.data ? new Date(item.data).toLocaleDateString('pt-BR') : '—';
+        let scoreBadge = '';
+        if (item.score !== null && item.score !== undefined) {
+          const cl = item.score < 20 ? 'badge-teal' : item.score < 40 ? 'badge-amber' : 'badge-red';
+          scoreBadge = `<span class="badge ${cl}">${item.score} pts</span>`;
+        } else {
+          scoreBadge = `<span class="badge badge-gray">${item.tipo}</span>`;
+        }
+        return `<div class="hist-item">
+          <div><div class="hist-label">${item.label}</div><div class="hist-date">${d}</div></div>
+          ${scoreBadge}
+        </div>`;
+      }).join('') + `</div>`;
+  }
+
+  document.getElementById('patient-dash-content').innerHTML = `
+    <h1 class="page-title">Olá, ${currentPatientAccount.nome.split(' ')[0]}!</h1>
+    <p class="page-sub">Acompanhe seu progresso e continue de onde parou.</p>
+    <div class="steps-grid">${stepsHtml}</div>
+    <div class="card" style="margin-bottom:24px;">
+      <div class="card-title" style="font-size:17px;">Próximo passo</div>
+      <div class="mt-12">${actionHtml}</div>
+    </div>
+    ${histHtml ? `<div>${histHtml}</div>` : ''}
+  `;
+}
+
+// =====================================================================
+// PATIENT FLOW INITIATORS
+// =====================================================================
+function iniciarAnamneseLogado() {
+  if (!currentPatientAccount) return;
+  anamneseNomeAtual = currentPatientAccount.nome;
+  renderAnamneseForm();
+  // Pre-fill if existing
+  const existing = getAnamneseByAccount();
+  if (existing) preencherAnamneseForm(existing);
+  showPatientScreen('s-anamnese-form');
+}
+
+function iniciarTeiaLogado() {
+  if (!currentPatientAccount) return;
+  renderSintomasGrid();
+  sintomaSelecionados = new Set();
+  atualizarContadorTeia();
+  showPatientScreen('s-teia-selecao');
+}
+
+function iniciarRMLogado() {
+  if (!currentPatientAccount) return;
+  renderQuestoes();
+  showPatientScreen('s-questionario');
+}
+
+// =====================================================================
+// ANAMNESE FORM
+// =====================================================================
+function renderAnamneseForm() {
+  const container = document.getElementById('anamnese-sections-container');
+  if (!container) return;
+  container.innerHTML = ANAMNESE_SECOES.map(secao => `
+    <div class="anamnese-section">
+      <h3 class="anamnese-section-title">${secao.titulo}</h3>
+      ${secao.campos.map(campo => renderCampoAnamnese(campo)).join('')}
+    </div>`).join('');
+}
+
+function renderCampoAnamnese(campo) {
+  if (campo.tipo === 'textarea') {
+    return `<div class="form-group">
+      <label class="form-label" for="${campo.id}">${campo.label}</label>
+      <textarea id="${campo.id}" class="form-control" placeholder="${campo.placeholder || ''}" rows="3"></textarea>
+    </div>`;
+  }
+  if (campo.tipo === 'select') {
+    const opts = campo.opcoes.map(o => `<option value="${o}">${o}</option>`).join('');
+    return `<div class="form-group">
+      <label class="form-label" for="${campo.id}">${campo.label}</label>
+      <select id="${campo.id}" class="form-control"><option value="">Selecione...</option>${opts}</select>
+    </div>`;
+  }
+  return `<div class="form-group">
+    <label class="form-label" for="${campo.id}">${campo.label}</label>
+    <input type="${campo.tipo}" id="${campo.id}" class="form-control" placeholder="${campo.placeholder || ''}">
+  </div>`;
+}
+
+function preencherAnamneseForm(data) {
+  ANAMNESE_SECOES.forEach(s => s.campos.forEach(c => {
+    const el = document.getElementById(c.id);
+    if (el && data[c.id] !== undefined) el.value = data[c.id];
+  }));
+}
+
+function coletarAnamnese() {
+  const data = {};
+  ANAMNESE_SECOES.forEach(s => s.campos.forEach(c => {
+    const el = document.getElementById(c.id);
+    if (el) data[c.id] = el.value;
+  }));
+  return data;
+}
+
+function salvarAnamnese() {
+  const dados = coletarAnamnese();
+  const nome = currentPatientAccount ? currentPatientAccount.nome : anamneseNomeAtual;
+  const email = currentPatientAccount ? currentPatientAccount.email : '';
+
+  const registro = {
+    ...dados,
+    nome, email,
+    data: new Date().toISOString()
+  };
+
+  let lista = [];
+  try { lista = JSON.parse(localStorage.getItem(ANAMNESE_KEY) || '[]'); } catch {}
+
+  // Update or insert by email
+  if (email) {
+    const idx = lista.findIndex(a => a.email === email);
+    if (idx >= 0) lista[idx] = registro; else lista.push(registro);
+  } else {
+    const idx = lista.findIndex(a => a.nome && a.nome.toLowerCase() === nome.toLowerCase());
+    if (idx >= 0) lista[idx] = registro; else lista.push(registro);
+  }
+
+  localStorage.setItem(ANAMNESE_KEY, JSON.stringify(lista));
+
+  if (currentPatientAccount) {
+    showPatientScreen('s-anamnese-ok');
+  }
+}
+
+// =====================================================================
+// TEIA METABÓLICA
+// =====================================================================
+function renderSintomasGrid() {
+  const grid = document.getElementById('sintomas-grid');
+  if (!grid) return;
+  grid.innerHTML = SINTOMAS_DB.map(({sintoma}) => `
+    <label class="sintoma-chip" id="chip-${CSS.escape(sintoma)}">
+      <input type="checkbox" value="${sintoma}" onchange="toggleSintoma(this)"> ${sintoma}
+    </label>`).join('');
+}
+
+function filtrarSintomas(q) {
+  const term = q.toLowerCase();
+  document.querySelectorAll('#sintomas-grid .sintoma-chip').forEach(chip => {
+    const txt = chip.textContent.toLowerCase();
+    chip.style.display = txt.includes(term) ? '' : 'none';
+  });
+}
+
+function toggleSintoma(cb) {
+  const chip = cb.closest('.sintoma-chip');
+  if (cb.checked) {
+    sintomaSelecionados.add(cb.value);
+    chip.classList.add('selected');
+  } else {
+    sintomaSelecionados.delete(cb.value);
+    chip.classList.remove('selected');
+  }
+  atualizarContadorTeia();
+}
+
+function atualizarContadorTeia() {
+  const el = document.getElementById('teia-counter');
+  if (el) el.textContent = `${sintomaSelecionados.size} sintoma(s) selecionado(s)`;
+}
+
+function analisarTeia() {
+  const selecionados = Array.from(sintomaSelecionados);
+  if (selecionados.length === 0) {
+    alert('Selecione ao menos um sintoma.');
     return;
   }
 
-  lista.innerHTML = records.map((r,idx) => {
-    const cls = classify(r.total);
-    const data = new Date(r.data).toLocaleDateString('pt-BR', {day:'2-digit',month:'short',year:'numeric'});
-    return `<div class="patient-item">
-      <div class="avatar">${initials(r.nome)}</div>
-      <div class="patient-info">
-        <div class="patient-name">${r.nome}</div>
-        <div class="patient-meta">${data}${r.email ? ' · ' + r.email : ''}${r.telefone ? ' · ' + r.telefone : ''}</div>
+  const nome = currentPatientAccount ? currentPatientAccount.nome : 'Anônimo';
+  const email = currentPatientAccount ? currentPatientAccount.email : '';
+
+  // Score por nó
+  const scores = {};
+  TEIA_NOS.forEach(n => {
+    const total = n.sintomas.length;
+    const marcados = selecionados.filter(s => n.sintomas.includes(s)).length;
+    scores[n.id] = { marcados, total, pct: Math.round((marcados / total) * 100) };
+  });
+
+  const registro = {
+    nome, email,
+    sintomas: selecionados,
+    scores,
+    data: new Date().toISOString()
+  };
+
+  let lista = [];
+  try { lista = JSON.parse(localStorage.getItem(TEIA_KEY) || '[]'); } catch {}
+  lista.push(registro);
+  localStorage.setItem(TEIA_KEY, JSON.stringify(lista));
+
+  renderTeiaResultado(registro);
+  showPatientScreen('s-teia-resultado');
+}
+
+function renderTeiaResultado(registro) {
+  const container = document.getElementById('teia-resultado-content');
+  if (!container) return;
+
+  const nosOrdenados = TEIA_NOS.map(n => ({
+    ...n,
+    ...registro.scores[n.id]
+  })).sort((a, b) => b.pct - a.pct);
+
+  // SVG Radar
+  const radarSvg = renderRadar(nosOrdenados);
+
+  const nosHtml = nosOrdenados.map(n => {
+    const cls = n.pct >= 60 ? 'no-high' : n.pct >= 30 ? 'no-med' : '';
+    return `<div class="no-card ${cls}">
+      <div class="no-nome">${n.nome}</div>
+      <div class="no-pct">${n.marcados}/${n.total} sintomas (${n.pct}%)</div>
+      <div class="no-bar-track"><div class="no-bar-fill" style="width:${n.pct}%"></div></div>
+    </div>`;
+  }).join('');
+
+  container.innerHTML = `
+    <div class="card" style="margin-bottom:20px;">
+      ${radarSvg}
+    </div>
+    <div class="nos-grid">${nosHtml}</div>
+    <div class="card mt-16">
+      <h3 style="font-family:'DM Serif Display',serif;font-size:17px;margin-bottom:16px;">Intervenções Sugeridas</h3>
+      ${nosOrdenados.filter(n => n.pct >= 30).map(n => `
+        <div class="interp-block">
+          <h4>${n.nome} — ${n.pct}%</h4>
+          <p>${n.desc}</p>
+          <ul style="margin-top:8px;padding-left:18px;font-size:13px;color:var(--text-2);">
+            ${n.intervencoes.map(i => `<li>${i}</li>`).join('')}
+          </ul>
+        </div>`).join('') || '<p class="text-muted text-sm">Bom equilíbrio! Nenhum nó com comprometimento significativo.</p>'}
+    </div>`;
+}
+
+function renderRadar(nos) {
+  const size = 280, cx = 140, cy = 140, r = 100;
+  const n = nos.length;
+  const pts = nos.map((no, i) => {
+    const angle = (2 * Math.PI * i / n) - Math.PI / 2;
+    const v = no.pct / 100;
+    return {
+      x: cx + r * v * Math.cos(angle),
+      y: cy + r * v * Math.sin(angle),
+      lx: cx + (r + 22) * Math.cos(angle),
+      ly: cy + (r + 22) * Math.sin(angle),
+      nome: no.nome.split(' ')[0]
+    };
+  });
+  const polygon = pts.map(p => `${p.x},${p.y}`).join(' ');
+
+  // Grid circles
+  const circles = [20, 40, 60, 80, 100].map(pct =>
+    `<circle cx="${cx}" cy="${cy}" r="${r * pct / 100}" fill="none" stroke="var(--border)" stroke-width="1"/>`
+  ).join('');
+
+  // Spokes
+  const spokes = nos.map((_, i) => {
+    const angle = (2 * Math.PI * i / n) - Math.PI / 2;
+    return `<line x1="${cx}" y1="${cy}" x2="${cx + r * Math.cos(angle)}" y2="${cy + r * Math.sin(angle)}" stroke="var(--border)" stroke-width="1"/>`;
+  }).join('');
+
+  // Labels
+  const labels = pts.map(p => {
+    const anchor = p.lx < cx - 5 ? 'end' : p.lx > cx + 5 ? 'start' : 'middle';
+    return `<text x="${p.lx}" y="${p.ly}" text-anchor="${anchor}" font-size="10" fill="var(--text-2)" dominant-baseline="middle">${p.nome}</text>`;
+  }).join('');
+
+  return `<svg class="radar" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">
+    ${circles}${spokes}
+    <polygon points="${polygon}" fill="rgba(29,122,106,0.15)" stroke="var(--teal)" stroke-width="2"/>
+    ${pts.map(p => `<circle cx="${p.x}" cy="${p.y}" r="4" fill="var(--teal)"/>`).join('')}
+    ${labels}
+  </svg>`;
+}
+
+// =====================================================================
+// RM QUESTIONÁRIO
+// =====================================================================
+function renderQuestoes() {
+  const container = document.getElementById('rm-questions-container');
+  if (!container) return;
+  container.innerHTML = RM_SECOES.map((secao, si) => `
+    <div class="rm-section">
+      <h3 class="rm-section-title">${secao.titulo}</h3>
+      ${secao.perguntas.map((p, pi) => `
+        <div class="rm-question">
+          <label>
+            <input type="checkbox" id="rm_${si}_${pi}" name="rm">
+            ${p}
+          </label>
+        </div>`).join('')}
+    </div>`).join('');
+}
+
+function submitQuestionario() {
+  const checked = document.querySelectorAll('#rm-questions-container input[type=checkbox]:checked');
+  const total = checked.length;
+
+  const nome = currentPatientAccount ? currentPatientAccount.nome : 'Anônimo';
+  const email = currentPatientAccount ? currentPatientAccount.email : '';
+
+  // Scores por seção
+  const secaoScores = RM_SECOES.map((secao, si) => {
+    let cnt = 0;
+    secao.perguntas.forEach((_, pi) => {
+      const el = document.getElementById(`rm_${si}_${pi}`);
+      if (el && el.checked) cnt++;
+    });
+    return { titulo: secao.titulo, marcadas: cnt, total: secao.perguntas.length };
+  });
+
+  const registro = {
+    nome, email,
+    total,
+    secaoScores,
+    data: new Date().toISOString()
+  };
+
+  let lista = [];
+  try { lista = JSON.parse(localStorage.getItem(QRM_KEY) || '[]'); } catch {}
+  lista.push(registro);
+  localStorage.setItem(QRM_KEY, JSON.stringify(lista));
+
+  renderResultado(registro);
+  showPatientScreen('s-resultado');
+}
+
+function renderResultado(registro) {
+  const container = document.getElementById('resultado-content');
+  if (!container) return;
+
+  const { total, secaoScores } = registro;
+  const cls = total < 20 ? 'low' : total < 40 ? 'mid' : 'high';
+  const label = total < 20 ? 'Baixo comprometimento' : total < 40 ? 'Comprometimento moderado' : 'Alto comprometimento';
+
+  const secHtml = secaoScores.map(s => {
+    if (s.marcadas === 0) return '';
+    const pct = Math.round(s.marcadas / s.total * 100);
+    const barColor = pct < 30 ? 'var(--teal)' : pct < 60 ? 'var(--amber)' : 'var(--red)';
+    return `<div class="interp-block">
+      <div class="flex-between mb-4">
+        <h4>${s.titulo}</h4>
+        <span style="font-size:13px;font-weight:500;">${s.marcadas}/${s.total}</span>
       </div>
-      <span class="score-pill badge ${cls.cls}">${r.total} pts</span>
-      <button class="btn btn-sm" onclick="verDetalhe(${idx})">Ver →</button>
+      <div class="no-bar-track">
+        <div class="no-bar-fill" style="width:${pct}%;background:${barColor}"></div>
+      </div>
+    </div>`;
+  }).join('');
+
+  container.innerHTML = `
+    <div class="result-score-box ${cls}">
+      <div class="score-num">${total}</div>
+      <div class="score-label">${label} · ${total} de 65 sintomas marcados</div>
+    </div>
+    <h3 style="font-family:'DM Serif Display',serif;font-size:17px;margin-bottom:16px;">Por seção</h3>
+    ${secHtml || '<p class="text-muted text-sm">Nenhum sintoma marcado.</p>'}
+  `;
+}
+
+// =====================================================================
+// PROFESSIONAL — LISTA
+// =====================================================================
+function loadLista() {
+  const container = document.getElementById('lista-pacientes');
+  if (!container) return;
+
+  const contas = getContas();
+  let lista = [];
+  try { lista = JSON.parse(localStorage.getItem(QRM_KEY) || '[]'); } catch {}
+  let teiaLista = [];
+  try { teiaLista = JSON.parse(localStorage.getItem(TEIA_KEY) || '[]'); } catch {}
+  let anamneseLista = [];
+  try { anamneseLista = JSON.parse(localStorage.getItem(ANAMNESE_KEY) || '[]'); } catch {}
+
+  // Merge: pacientes com conta + registros sem conta
+  const mapa = new Map();
+
+  contas.forEach(c => {
+    mapa.set(c.email, { nome: c.nome, email: c.email, telefone: c.telefone, temConta: true, rms: [], teias: [], anamnese: null });
+  });
+
+  anamneseLista.forEach(a => {
+    const key = a.email || a.nome;
+    if (!mapa.has(key)) {
+      mapa.set(key, { nome: a.nome || a.email, email: a.email || '', temConta: false, rms: [], teias: [], anamnese: null });
+    }
+    mapa.get(key).anamnese = a;
+  });
+
+  lista.forEach(r => {
+    const key = r.email || r.nome;
+    if (!mapa.has(key)) {
+      mapa.set(key, { nome: r.nome || r.email, email: r.email || '', temConta: false, rms: [], teias: [], anamnese: null });
+    }
+    mapa.get(key).rms.push(r);
+  });
+
+  teiaLista.forEach(t => {
+    const key = t.email || t.nome;
+    if (!mapa.has(key)) {
+      mapa.set(key, { nome: t.nome || t.email, email: t.email || '', temConta: false, rms: [], teias: [], anamnese: null });
+    }
+    mapa.get(key).teias.push(t);
+  });
+
+  const pacientes = Array.from(mapa.values()).sort((a, b) => a.nome.localeCompare(b.nome));
+
+  if (pacientes.length === 0) {
+    container.innerHTML = '<p class="text-muted text-sm">Nenhuma paciente encontrada.</p>';
+    return;
+  }
+
+  container.innerHTML = pacientes.map(p => {
+    const lastRM = p.rms.length ? p.rms[p.rms.length - 1] : null;
+    const lastTeia = p.teias.length ? p.teias[p.teias.length - 1] : null;
+    const badges = [];
+    if (p.anamnese) badges.push('<span class="badge badge-blue">Anamnese</span>');
+    if (lastTeia) badges.push('<span class="badge badge-teal">Teia</span>');
+    if (lastRM) {
+      const cl = lastRM.total < 20 ? 'badge-teal' : lastRM.total < 40 ? 'badge-amber' : 'badge-red';
+      badges.push(`<span class="badge ${cl}">RM: ${lastRM.total}</span>`);
+    }
+    if (!p.anamnese && !lastTeia && !lastRM) badges.push('<span class="badge badge-gray">Sem dados</span>');
+    return `<div class="paciente-row" onclick="abrirDetalhe('${p.email || p.nome}')">
+      <div>
+        <div class="pr-name">${p.nome}</div>
+        <div class="pr-meta">${p.email || ''}${p.telefone ? ' · ' + p.telefone : ''}</div>
+      </div>
+      <div class="pr-badges">${badges.join('')}</div>
+    </div>`;
+  }).join('');
+
+  container._pacientes = pacientes;
+}
+
+function filtrarLista(q) {
+  const term = q.toLowerCase();
+  document.querySelectorAll('#lista-pacientes .paciente-row').forEach(row => {
+    const txt = row.textContent.toLowerCase();
+    row.style.display = txt.includes(term) ? '' : 'none';
+  });
+}
+
+function abrirDetalhe(key) {
+  const container = document.getElementById('lista-pacientes');
+  const pacientes = container._pacientes || [];
+  const p = pacientes.find(x => (x.email || x.nome) === key);
+  if (!p) return;
+
+  currentPacienteDetalhe = p;
+  document.getElementById('detalhe-nome-titulo').textContent = p.nome;
+  document.getElementById('detalhe-sub').textContent = p.email || '';
+  document.getElementById('pro-form-sub').textContent = `Dados clínicos de ${p.nome}`;
+
+  renderDetalhe(p);
+  showProScreen('s-detalhe');
+}
+
+function renderDetalhe(p) {
+  const container = document.getElementById('detalhe-content');
+  if (!container) return;
+
+  let html = '';
+
+  // Anamnese paciente
+  if (p.anamnese) {
+    const a = p.anamnese;
+    html += `<div class="card mb-16">
+      <div class="flex-between mb-16">
+        <h3 style="font-family:'DM Serif Display',serif;font-size:17px;">Anamnese</h3>
+        <span class="badge badge-blue">${a.data ? new Date(a.data).toLocaleDateString('pt-BR') : ''}</span>
+      </div>
+      ${ANAMNESE_SECOES.map(s => {
+        const linhas = s.campos.map(c => a[c.id] ? `<div class="mb-8"><strong>${c.label}:</strong> <span class="text-muted">${a[c.id]}</span></div>` : '').join('');
+        return linhas ? `<div class="mb-16"><h4 style="font-size:13px;font-weight:500;color:var(--text-2);margin-bottom:8px;">${s.titulo}</h4>${linhas}</div>` : '';
+      }).join('')}
+    </div>`;
+  }
+
+  // Dados clínicos profissional
+  const proKey = p.email || p.nome;
+  let proData = null;
+  try {
+    const proLista = JSON.parse(localStorage.getItem(ANAMNESE_PRO_KEY) || '[]');
+    proData = proLista.find(x => (x.email || x.nome) === proKey);
+  } catch {}
+
+  if (proData) {
+    html += `<div class="card mb-16">
+      <div class="flex-between mb-16">
+        <h3 style="font-family:'DM Serif Display',serif;font-size:17px;">Dados Clínicos</h3>
+        <span class="badge badge-amber">${proData.data ? new Date(proData.data).toLocaleDateString('pt-BR') : ''}</span>
+      </div>
+      ${ANAMNESE_PRO_SECOES.map(s => {
+        const linhas = s.campos.map(c => proData[c.id] ? `<div class="mb-8"><strong>${c.label}:</strong> <span class="text-muted">${proData[c.id]}</span></div>` : '').join('');
+        return linhas ? `<div class="mb-16"><h4 style="font-size:13px;font-weight:500;color:var(--text-2);margin-bottom:8px;">${s.titulo}</h4>${linhas}</div>` : '';
+      }).join('')}
+    </div>`;
+  }
+
+  // Últimos RM
+  if (p.rms.length) {
+    const lastRM = p.rms[p.rms.length - 1];
+    html += `<div class="card mb-16">
+      <div class="flex-between mb-16">
+        <h3 style="font-family:'DM Serif Display',serif;font-size:17px;">Rastreamento Metabólico</h3>
+        <span class="badge ${lastRM.total < 20 ? 'badge-teal' : lastRM.total < 40 ? 'badge-amber' : 'badge-red'}">${lastRM.total} pts</span>
+      </div>
+      ${renderResultadoMini(lastRM)}
+    </div>`;
+  }
+
+  // Última Teia
+  if (p.teias.length) {
+    const lastTeia = p.teias[p.teias.length - 1];
+    html += `<div class="card mb-16">
+      <h3 style="font-family:'DM Serif Display',serif;font-size:17px;margin-bottom:16px;">Teia Metabólica</h3>
+      ${renderTeiaResultadoMini(lastTeia)}
+    </div>`;
+  }
+
+  html += `<button class="btn btn-primary" onclick="abrirFormPro()">
+    ${proData ? 'Editar dados clínicos' : 'Preencher dados clínicos'} →
+  </button>`;
+
+  container.innerHTML = html;
+}
+
+function renderResultadoMini(registro) {
+  const { total, secaoScores } = registro;
+  const cls = total < 20 ? 'low' : total < 40 ? 'mid' : 'high';
+  const label = total < 20 ? 'Baixo' : total < 40 ? 'Moderado' : 'Alto';
+  return `<div class="result-score-box ${cls}" style="padding:16px;">
+      <div class="score-num" style="font-size:40px;">${total}</div>
+      <div class="score-label">${label} · ${total}/65</div>
+    </div>
+    ${secaoScores.filter(s => s.marcadas > 0).map(s => {
+      const pct = Math.round(s.marcadas / s.total * 100);
+      const barColor = pct < 30 ? 'var(--teal)' : pct < 60 ? 'var(--amber)' : 'var(--red)';
+      return `<div class="interp-block">
+        <div class="flex-between mb-4"><h4>${s.titulo}</h4><span style="font-size:13px;">${s.marcadas}/${s.total}</span></div>
+        <div class="no-bar-track"><div class="no-bar-fill" style="width:${pct}%;background:${barColor}"></div></div>
+      </div>`;
+    }).join('')}`;
+}
+
+function renderTeiaResultadoMini(registro) {
+  const nosOrdenados = TEIA_NOS.map(n => ({
+    ...n, ...registro.scores[n.id]
+  })).sort((a, b) => b.pct - a.pct);
+  return nosOrdenados.map(n => {
+    const cls = n.pct >= 60 ? 'no-high' : n.pct >= 30 ? 'no-med' : '';
+    return `<div class="no-card ${cls}" style="margin-bottom:8px;">
+      <div class="no-nome">${n.nome}</div>
+      <div class="no-pct">${n.marcados}/${n.total} (${n.pct}%)</div>
+      <div class="no-bar-track"><div class="no-bar-fill" style="width:${n.pct}%"></div></div>
     </div>`;
   }).join('');
 }
 
-function verDetalhe(idx) {
-  const records = getRecords();
-  const r = records[idx];
-  const cls = classify(r.total);
-  const data = new Date(r.data).toLocaleDateString('pt-BR', {day:'2-digit',month:'long',year:'numeric'});
+// =====================================================================
+// PROFESSIONAL FORM
+// =====================================================================
+function abrirFormPro() {
+  if (!currentPacienteDetalhe) return;
+  renderAnamnesesProForm();
+  // Pre-fill if exists
+  try {
+    const proLista = JSON.parse(localStorage.getItem(ANAMNESE_PRO_KEY) || '[]');
+    const key = currentPacienteDetalhe.email || currentPacienteDetalhe.nome;
+    const existing = proLista.find(x => (x.email || x.nome) === key);
+    if (existing) preencherProForm(existing);
+  } catch {}
+  showProScreen('s-anamnese-pro');
+}
 
-  let metaHTML = `<div class="meta-grid">`;
-  if (r.nascimento) metaHTML += `<div><span class="mk">Nascimento</span></div><div><span class="mv">${r.nascimento}</span></div>`;
-  if (r.email) metaHTML += `<div><span class="mk">E-mail</span></div><div><span class="mv">${r.email}</span></div>`;
-  if (r.telefone) metaHTML += `<div><span class="mk">Telefone</span></div><div><span class="mv">${r.telefone}</span></div>`;
-  metaHTML += `<div><span class="mk">Data</span></div><div><span class="mv">${data}</span></div></div>`;
+function renderAnamnesesProForm() {
+  const container = document.getElementById('anamnese-pro-container');
+  if (!container) return;
+  container.innerHTML = ANAMNESE_PRO_SECOES.map(secao => `
+    <div class="anamnese-section">
+      <h3 class="anamnese-section-title">${secao.titulo}</h3>
+      ${secao.campos.map(campo => renderCampoAnamnese(campo)).join('')}
+    </div>`).join('');
+}
 
-  document.getElementById('detalhe-card').innerHTML = `
-    <div style="display:flex;align-items:center;gap:14px;margin-bottom:20px">
-      <div class="avatar" style="width:48px;height:48px;font-size:15px">${initials(r.nome)}</div>
-      <div>
-        <h2 style="margin-bottom:2px">${r.nome}</h2>
-        <p style="font-size:12px;color:var(--text-3)">${data}</p>
-      </div>
-    </div>
-    ${metaHTML}
-    <div class="divider"></div>
-    <div class="score-display">
-      <span class="score-num">${r.total}</span>
-      <span class="score-label">pontos no total</span>
-    </div>
-    <div class="badge ${cls.cls}">${cls.label}</div>
-    <div class="divider"></div>
-    <h3>Por sistema</h3>
-    <div class="sys-grid">${(r.systems||[]).map(s => {
-      const fc = barColor(s.pct);
-      return `<div class="sys-card">
-        <div class="sys-name">${s.name}</div>
-        <div class="sys-score">${s.pts} <span>/ ${s.max}</span></div>
-        <div class="sys-bar"><div class="sys-bar-fill" style="width:${s.pct}%;background:${fc}"></div></div>
-      </div>`;
-    }).join('')}</div>
-    <button class="btn" style="margin-top:8px" onclick="excluirRegistro('${r.id}')">Excluir registro</button>
-  `;
+function preencherProForm(data) {
+  ANAMNESE_PRO_SECOES.forEach(s => s.campos.forEach(c => {
+    const el = document.getElementById(c.id);
+    if (el && data[c.id] !== undefined) el.value = data[c.id];
+  }));
+}
+
+function salvarAnamnesePro() {
+  if (!currentPacienteDetalhe) return;
+  const dados = {};
+  ANAMNESE_PRO_SECOES.forEach(s => s.campos.forEach(c => {
+    const el = document.getElementById(c.id);
+    if (el) dados[c.id] = el.value;
+  }));
+
+  const key = currentPacienteDetalhe.email || currentPacienteDetalhe.nome;
+  const registro = {
+    ...dados,
+    nome: currentPacienteDetalhe.nome,
+    email: currentPacienteDetalhe.email || '',
+    data: new Date().toISOString()
+  };
+
+  let lista = [];
+  try { lista = JSON.parse(localStorage.getItem(ANAMNESE_PRO_KEY) || '[]'); } catch {}
+  const idx = lista.findIndex(x => (x.email || x.nome) === key);
+  if (idx >= 0) lista[idx] = registro; else lista.push(registro);
+  localStorage.setItem(ANAMNESE_PRO_KEY, JSON.stringify(lista));
+
   showProScreen('s-detalhe');
+  renderDetalhe(currentPacienteDetalhe);
 }
 
-function excluirRegistro(id) {
-  if (!confirm('Excluir este registro permanentemente?')) return;
-  const records = getRecords().filter(r => r.id !== id);
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
-  showProScreen('s-lista');
-}
-
+// =====================================================================
+// EXPORT CSV
+// =====================================================================
 function exportarCSV() {
-  const records = getRecords();
-  if (records.length === 0) { alert('Nenhum resultado para exportar.'); return; }
-  const headers = ['Nome','Nascimento','Telefone','Email','Data','Total','Classificação',...sections.map(s=>s.name)];
-  const rows = records.map(r => {
-    const cls = classify(r.total);
-    const sysPts = (r.systems||[]).map(s=>s.pts);
-    return [r.nome, r.nascimento||'', r.telefone||'', r.email||'', new Date(r.data).toLocaleDateString('pt-BR'), r.total, '"'+cls.label+'"', ...sysPts].join(',');
+  let lista = [];
+  try { lista = JSON.parse(localStorage.getItem(QRM_KEY) || '[]'); } catch {}
+  if (lista.length === 0) { alert('Nenhum dado para exportar.'); return; }
+
+  const headers = ['Nome', 'Email', 'Data', 'Total'];
+  RM_SECOES.forEach(s => headers.push(s.titulo));
+
+  const rows = lista.map(r => {
+    const base = [
+      `"${(r.nome || '').replace(/"/g, '""')}"`,
+      `"${(r.email || '').replace(/"/g, '""')}"`,
+      `"${r.data ? new Date(r.data).toLocaleDateString('pt-BR') : ''}"`,
+      r.total
+    ];
+    if (r.secaoScores) {
+      r.secaoScores.forEach(s => base.push(s.marcadas));
+    }
+    return base.join(',');
   });
+
   const csv = [headers.join(','), ...rows].join('\n');
-  const blob = new Blob(['\uFEFF'+csv], {type:'text/csv;charset=utf-8'});
+  const blob = new Blob(['﻿' + csv], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'rastreamento-metabolico-' + new Date().toISOString().slice(0,10) + '.csv';
+  a.href = url;
+  a.download = `rastreamento_metabolico_${new Date().toISOString().slice(0,10)}.csv`;
   a.click();
+  URL.revokeObjectURL(url);
 }
+
+// =====================================================================
+// INIT
+// =====================================================================
+updateHeader();
 </script>
 </body>
 </html>
